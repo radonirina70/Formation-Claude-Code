@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>12 · Automatiser : niveaux 1 et 2 — Maîtriser Claude Code</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-fill" id="topbar-fill"></div></div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-mount"></aside>
+
+  <main class="main">
+    <div class="mobile-topbar">
+      <button class="mobile-burger" id="mobile-burger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <span class="brand-name" style="font-size:13px;">Ch. 12</span>
+      <span style="width:22px;"></span>
+    </div>
+
+    <div class="content">
+      <div class="breadcrumb-top">
+        <a href="../index.html">Accueil</a><span>/</span><span>Automatisation</span><span>/</span><span>Chapitre 12</span>
+      </div>
+
+      <div class="eyebrow">Chapitre 12 · Cas pratique 4</div>
+      <h1>Automatiser : niveaux 1 et 2</h1>
+      <p class="lede">La règle est simple : si vous faites quelque chose plus de 3 fois, automatisez-le. Découvrons les deux premiers niveaux d'automatisation, du plus simple (skills/commandes) au plus puissant (routines qui tournent sans vous, même ordinateur éteint).</p>
+
+      <div class="chapter-meta">
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 13 min de lecture</span>
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Prérequis : chapitre 07</span>
+      </div>
+
+      <h2>La règle des 3 répétitions</h2>
+      <p>Avant de se lancer dans l'automatisation, une règle simple : si une tâche se répète plus de trois fois dans votre quotidien, c'est un bon candidat à l'automatisation. À l'inverse, ne tombez pas dans le piège inverse — une fois qu'on découvre ce « super-pouvoir », on a tendance à vouloir tout automatiser, y compris des tâches qui ne le valent pas.</p>
+
+      <div class="callout callout-piege fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Le piège du « tout automatiser »
+        </div>
+        <p>Passer plusieurs heures à automatiser une tâche que vous n'avez faite qu'une ou deux fois dans votre vie n'a aucun retour sur investissement réel (sauf si l'objectif est purement de s'entraîner). Réservez l'automatisation à ce qui vous apporte un vrai gain de temps récurrent.</p>
+      </div>
+
+      <h2>Niveau 1 — Skills et commandes (avec interaction)</h2>
+      <p>C'est le niveau déjà vu au chapitre 7 : vous déclenchez vous-même l'action, en tapant une commande ou en demandant à votre assistant d'utiliser une compétence précise. Le déclencheur, c'est toujours vous. Idéal pour des workflows personnels simples : veille concurrentielle, gestion d'agenda, brief de focus quotidien.</p>
+
+      <h2>Niveau 2 — Les routines (sans interaction)</h2>
+      <p>Les <strong>routines</strong> sont des automatisations qui se déclenchent toutes seules, à intervalle régulier, sans que vous ayez besoin d'être présent. C'est la véritable définition de l'automatisation : le déclencheur n'est plus vous, mais le temps (ou un événement externe).</p>
+
+      <div class="svg-figure fade-in">
+        <svg viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="30" width="300" height="140" rx="14" fill="var(--ember-dim)" stroke="var(--ember)"/>
+          <text x="170" y="58" text-anchor="middle" fill="var(--ember)" font-size="13" font-weight="800">TÂCHE PLANIFIÉE (locale)</text>
+          <text x="170" y="90" text-anchor="middle" font-size="26">💻❌</text>
+          <text x="170" y="120" text-anchor="middle" fill="var(--text-dim)" font-size="11.5">Fonctionne seulement si</text>
+          <text x="170" y="138" text-anchor="middle" fill="var(--text-dim)" font-size="11.5">votre ordinateur est allumé</text>
+
+          <rect x="380" y="30" width="300" height="140" rx="14" fill="var(--moss-dim)" stroke="var(--moss)"/>
+          <text x="530" y="58" text-anchor="middle" fill="var(--moss)" font-size="13" font-weight="800">ROUTINE (remote / cloud)</text>
+          <text x="530" y="90" text-anchor="middle" font-size="26">☁️✅</text>
+          <text x="530" y="120" text-anchor="middle" fill="var(--text-dim)" font-size="11.5">Tourne sur les serveurs Anthropic,</text>
+          <text x="530" y="138" text-anchor="middle" fill="var(--text-dim)" font-size="11.5">même ordinateur éteint</text>
+        </svg>
+        <div class="svg-caption">La distinction la plus importante de ce chapitre : « remote » (cloud) vs « local »</div>
+      </div>
+
+      <div class="callout callout-retenir fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          À retenir absolument
+        </div>
+        <p>Lors de la création d'une routine, sélectionnez toujours le mode <strong>« remote »</strong> (à distance). Cela garantit que l'automatisation tourne sur les serveurs d'Anthropic, et continue donc de fonctionner même si votre ordinateur est éteint. Ne confondez pas avec les « tâches planifiées » plus basiques, qui nécessitent que votre machine reste allumée.</p>
+      </div>
+
+      <h3>Créer une routine, étape par étape</h3>
+      <p>On peut créer une routine depuis trois endroits : l'application Desktop, l'interface web, ou directement votre terminal/IDE via la commande <code>/schedule</code>. Cette dernière option est recommandée car elle profite du contexte déjà chargé par votre Jarvis (rappel : pensez toujours à <code>/prime</code> avant).</p>
+
+      <div class="grid-2 fade-in">
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <h4>Choisir la fréquence</h4>
+          <p>Une fois, toutes les heures, quotidienne, hebdomadaire, ou personnalisée (ex. du lundi au vendredi à 9h).</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+          <h4>Activer les connecteurs nécessaires</h4>
+          <p>Mêmes connecteurs qu'au chapitre 7 : Gmail, Notion, Slack… selon les plateformes impliquées dans l'automatisation.</p>
+        </div>
+      </div>
+
+      <h3>Choisir le bon modèle pour une routine</h3>
+      <p>Comme une routine se déclenche très régulièrement, le choix du modèle a un impact direct sur votre consommation. Pour une tâche simple (tri d'emails, veille basique), un modèle rapide comme Sonnet ou Haiku suffit largement — réservez les modèles les plus puissants (Opus) aux tâches qui exigent une vraie réflexion approfondie.</p>
+
+      <div class="callout callout-cas fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+          Cas pratique : le tri d'emails automatique
+        </div>
+        <p>Une routine quotidienne, à midi, en mode remote : lire les emails reçus dans les dernières 24h sur Gmail, les classer en 4 catégories (urgent, à répondre cette semaine, pour information, bruit), préparer des brouillons de réponse pour les emails urgents (sans jamais les envoyer automatiquement — on garde l'humain dans la boucle pour la validation finale), archiver le bruit, et produire une synthèse quotidienne sur une page Notion dédiée.</p>
+        <p>Pour une toute première exécution, il est recommandé de limiter la routine à la simple production de la synthèse, sans archivage ni création de brouillon, simplement pour valider que la classification correspond à vos attentes avant de lui donner plus de marge de manœuvre.</p>
+      </div>
+
+      <div class="callout callout-succes fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Garder l'humain dans la boucle
+        </div>
+        <p>Pour les actions sensibles (envoi d'un email, publication d'un contenu, archivage définitif), il est recommandé de garder une étape de validation humaine au moins pour les premières exécutions d'une routine — le temps de vérifier que le comportement automatique correspond bien à ce que vous attendiez.</p>
+      </div>
+
+      <h3>FAQ</h3>
+      <div class="accordion fade-in">
+        <div class="accordion-item">
+          <div class="accordion-head">Une routine en mode local peut-elle quand même être utile ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="accordion-body"><div class="accordion-body-inner"><p>Oui, pour des cas très spécifiques où l'automatisation doit interagir avec quelque chose de strictement local sur votre machine. Mais dans l'immense majorité des cas, le mode remote est préférable car il fonctionne en continu, sans dépendre de l'état de votre ordinateur.</p></div></div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-head">Combien de routines puis-je faire tourner en même temps ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="accordion-body"><div class="accordion-body-inner"><p>Cela dépend de votre plan d'abonnement et de votre consommation globale (rappel chapitre 4). Plus vous multipliez les routines fréquentes avec des modèles puissants, plus vite vous atteignez votre limite — d'où l'importance de bien choisir le modèle selon la complexité réelle de la tâche.</p></div></div>
+        </div>
+      </div>
+
+      <div class="exercise-box fade-in">
+        <div class="exercise-label">À faire maintenant</div>
+        <p>Identifiez une tâche que vous répétez au moins 3 fois par semaine (tri d'emails, veille sectorielle, préparation de réunion). Créez une routine en mode remote pour vous en débarrasser — en commençant par une exécution « à blanc » sans actions irréversibles.</p>
+      </div>
+
+      <h3>Quiz du chapitre</h3>
+      <div class="quiz-multi" data-chapter-id="12">
+        <div class="quiz-progress"></div>
+        <div class="quiz-step" data-index="0">
+          <div class="quiz-q">Quelle est la différence essentielle entre une routine en mode « remote » et une tâche planifiée locale ?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-correct="true">La routine remote fonctionne même si l'ordinateur est éteint, la tâche locale non</div>
+            <div class="quiz-opt" data-correct="false" data-explain="Les deux peuvent utiliser des connecteurs.">Seule la tâche locale peut utiliser des connecteurs</div>
+            <div class="quiz-opt" data-correct="false" data-explain="Le coût n'est pas le facteur de distinction principal entre les deux.">La routine remote est toujours gratuite</div>
+          </div>
+          <div class="quiz-feedback"></div>
+          <div class="quiz-nav"><button class="btn btn-primary quiz-next-btn" style="display:none;">Suivant<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="quiz-step" data-index="1" style="display:none;">
+          <div class="quiz-q">Pour une tâche simple de tri d'emails exécutée quotidiennement, quel type de modèle est recommandé ?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-correct="false" data-explain="Réserver le modèle le plus puissant à une tâche simple gaspille de la capacité d'utilisation sans bénéfice réel.">Toujours le modèle le plus puissant disponible (Opus)</div>
+            <div class="quiz-opt" data-correct="true">Un modèle rapide et économique comme Sonnet ou Haiku</div>
+            <div class="quiz-opt" data-correct="false" data-explain="Le choix du modèle a un impact direct sur la consommation.">Le modèle n'a aucune importance pour une routine</div>
+          </div>
+          <div class="quiz-feedback"></div>
+          <div class="quiz-nav"><button class="btn btn-primary quiz-next-btn" style="display:none;">Terminer<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="quiz-result" style="display:none;">
+          <div class="score">0/2</div>
+          <p class="score-msg" style="color:var(--text-dim);"></p>
+        </div>
+      </div>
+
+      <div class="related-box">
+        <div class="related-title">Concepts liés</div>
+        <div class="related-links">
+          <a class="related-link" href="13-automatisation-n8n.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> Automatisations avancées (n8n)</a>
+          <a class="related-link" href="07-jarvis-connecteurs.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> Connecteurs & skills</a>
+        </div>
+      </div>
+
+      <div style="margin-top:40px;"><button class="btn btn-primary" id="mark-done-btn">Marquer ce chapitre comme terminé</button></div>
+
+      <div class="chapter-pager">
+        <a class="pager-link prev" href="11-app-pratique.html">
+          <div class="pager-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Précédent</div>
+          <div class="pager-title">Développer son MVP de A à Z</div>
+        </a>
+        <a class="pager-link next" href="13-automatisation-n8n.html">
+          <div class="pager-eyebrow">Suivant <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="pager-title">Automatisations avancées (n8n)</div>
+        </a>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="../script.js"></script>
+</body>
+</html>

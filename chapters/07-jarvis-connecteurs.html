@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>07 · Connecteurs, skills & routines — Maîtriser Claude Code</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-fill" id="topbar-fill"></div></div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-mount"></aside>
+
+  <main class="main">
+    <div class="mobile-topbar">
+      <button class="mobile-burger" id="mobile-burger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <span class="brand-name" style="font-size:13px;">Ch. 07</span>
+      <span style="width:22px;"></span>
+    </div>
+
+    <div class="content">
+      <div class="breadcrumb-top">
+        <a href="../index.html">Accueil</a><span>/</span><span>Assistant personnel</span><span>/</span><span>Chapitre 07</span>
+      </div>
+
+      <div class="eyebrow">Chapitre 07 · Cas pratique 1 (suite)</div>
+      <h1>Connecteurs, skills & routines</h1>
+      <p class="lede">Votre Jarvis a maintenant une âme. Il lui manque un corps : des mains et des yeux pour agir sur vos vraies plateformes. Quatre notions à bien distinguer pour ne jamais s'y perdre.</p>
+
+      <div class="chapter-meta">
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 13 min de lecture</span>
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Suite du chapitre 06</span>
+      </div>
+
+      <p>Jusqu'ici, votre assistant sait tout sur vous, mais il ne peut rien voir sur vos autres plateformes : pas vos messages Slack, pas vos projets Notion, pas vos ventes Stripe. Il lui manque aussi des mains pour exécuter des actions sur ces plateformes. C'est l'objet de ce chapitre.</p>
+
+      <h2>Clarifier le vocabulaire (souvent confus)</h2>
+      <p>Quatre termes circulent autour de Claude Code, et ils se ressemblent suffisamment pour créer de la confusion. Voici le tableau qui les distingue une fois pour toutes.</p>
+
+      <table class="compare-table fade-in">
+        <tr><th>Terme</th><th>C'est quoi ?</th><th>Exemple</th></tr>
+        <tr>
+          <td><strong>Connecteur</strong></td>
+          <td>Une connexion à une plateforme externe pour lire ou écrire des informations</td>
+          <td>Gmail, Notion, Slack, Google Calendar, Canva</td>
+        </tr>
+        <tr>
+          <td><strong>Skill (compétence)</strong></td>
+          <td>Un ensemble d'instructions qui enseigne à l'assistant <em>comment se comporter</em> sur une tâche ou un rôle précis</td>
+          <td>« Comporte-toi comme un expert juridique », « Crée des designs Canva selon ces règles »</td>
+        </tr>
+        <tr>
+          <td><strong>Plugin</strong></td>
+          <td>La combinaison d'un (ou plusieurs) connecteur(s) <em>et</em> d'un (ou plusieurs) skill(s), packagés ensemble</td>
+          <td>Un plugin « Design » qui combine le connecteur Canva + le skill de création visuelle</td>
+        </tr>
+        <tr>
+          <td><strong>Commande</strong></td>
+          <td>Un raccourci personnalisé qui enchaîne plusieurs actions/skills en une seule étape</td>
+          <td><code>/morning</code> : charger le contexte + lire l'agenda + trier les emails prioritaires</td>
+        </tr>
+      </table>
+
+      <div class="svg-figure fade-in">
+        <svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="30" width="190" height="70" rx="12" fill="var(--bg-card)" stroke="var(--border)"/>
+          <text x="115" y="58" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Connecteur</text>
+          <text x="115" y="78" text-anchor="middle" fill="var(--text-faint)" font-size="10.5">accès à une plateforme</text>
+
+          <rect x="20" y="130" width="190" height="70" rx="12" fill="var(--bg-card)" stroke="var(--border)"/>
+          <text x="115" y="158" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">Skill</text>
+          <text x="115" y="178" text-anchor="middle" fill="var(--text-faint)" font-size="10.5">comment se comporter</text>
+
+          <path d="M210 65 L 290 95" stroke="var(--border)" stroke-width="1.5"/>
+          <path d="M210 165 L 290 105" stroke="var(--border)" stroke-width="1.5"/>
+
+          <rect x="300" y="65" width="170" height="70" rx="12" fill="var(--signal-dim)" stroke="var(--signal)"/>
+          <text x="385" y="93" text-anchor="middle" fill="var(--signal-soft)" font-size="12.5" font-weight="700">Plugin</text>
+          <text x="385" y="113" text-anchor="middle" fill="var(--text-dim)" font-size="10.5">connecteur + skill</text>
+
+          <path d="M470 100 L 540 100" stroke="var(--moss)" stroke-width="2" marker-end="url(#arr7)"/>
+          <defs><marker id="arr7" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--moss)"/></marker></defs>
+
+          <rect x="550" y="65" width="140" height="70" rx="12" fill="var(--moss-dim)" stroke="var(--moss)"/>
+          <text x="620" y="93" text-anchor="middle" fill="var(--moss)" font-size="12.5" font-weight="700">Commande</text>
+          <text x="620" y="113" text-anchor="middle" fill="var(--text-dim)" font-size="10.5">raccourci /morning</text>
+        </svg>
+      </div>
+
+      <div class="callout callout-retenir fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          À retenir
+        </div>
+        <p>Un connecteur donne <em>l'accès</em>. Un skill donne <em>le savoir-faire</em>. Un plugin combine les deux. Une commande crée un <em>raccourci</em> sur une suite d'actions. Les quatre fonctionnent ensemble, mais ne se substituent pas l'un à l'autre.</p>
+      </div>
+
+      <h2>Installer des connecteurs</h2>
+      <p>Dans les réglages de Claude Code (onglet « Customize » ou « Connecteurs »), des centaines de plateformes sont disponibles : Notion, Gmail, Google Calendar, Google Drive, Slack, Canva, Stripe, Spotify, et bien d'autres. Tous les connecteurs proposés directement par Anthropic ou ses partenaires officiels sont fiables (voir chapitre 5) — il suffit de cliquer sur « Se connecter » et de valider l'authentification dans votre navigateur.</p>
+
+      <p>Chaque connecteur expose un certain nombre d'<em>outils</em> : par exemple, le connecteur Slack propose une dizaine de petites actions (envoyer un message, lire un canal, chercher une information…). Vous pouvez explorer ces outils dans le détail avant de les activer.</p>
+
+      <h2>Choisir et créer des skills</h2>
+      <p>Deux façons d'obtenir des compétences (skills) pour votre Jarvis :</p>
+
+      <div class="grid-2 fade-in">
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+          <h4>Skills de la communauté</h4>
+          <p>Des plateformes communautaires répertorient des milliers de skills déjà créés (marketing, juridique, design…). C'est utile si vous n'avez pas vous-même l'expertise nécessaire pour rédiger le meilleur skill possible sur un sujet donné.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+          <h4>Créer son propre skill</h4>
+          <p>Tapez <code>/skill-creator</code> et laissez-vous guider par une suite de questions (objectif du skill, mots-clés de déclenchement…). Idéal pour vos propres process métier.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-piege fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Avant d'installer un skill communautaire
+        </div>
+        <p>Vérifiez sa popularité (étoiles, nombre de « forks ») sur la plateforme de partage, et surtout : donnez le lien à votre Jarvis et demandez-lui d'évaluer la sécurité du skill avant de l'installer (rappel du chapitre 5).</p>
+      </div>
+
+      <h2>Mise en situation : du brief à la livraison complète</h2>
+      <p>Voici un exemple représentatif de ce qu'un Jarvis bien équipé en connecteurs et skills peut accomplir en une seule demande. Imaginons une agence qui souhaite étudier la création d'une marketplace mettant en relation des experts IA formés avec des entreprises en recherche d'accompagnement.</p>
+
+      <div class="callout callout-cas fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+          Cas pratique enrichi
+        </div>
+        <p>La demande donnée à Jarvis : « Utilise ta capacité de réflexion approfondie pour me faire un benchmark des marketplaces existantes sur le marché francophone. Crée-moi ensuite une page de business plan complète sur Notion. Une fois cette page créée, génère un pitch deck pour des investisseurs sur Canva, en t'appuyant sur ce que tu viens de produire. »</p>
+        <p>Concrètement, Jarvis va : (1) faire des recherches en ligne pour le benchmark, (2) créer une page structurée sur Notion grâce au connecteur Notion, en demandant validation avant la création, (3) utiliser le connecteur Canva pour générer un pitch deck complet — textes et visuels compris — en se basant sur le travail déjà produit. Le tout sans qu'aucune intervention manuelle ne soit nécessaire entre chaque étape, hormis les validations de sécurité.</p>
+      </div>
+
+      <p>Ce qui rend cet enchaînement possible, c'est la combinaison du contexte déjà installé (chapitre 6) avec les connecteurs activés et les skills appropriés (réflexion approfondie, planification). C'est exactement la mécanique qu'on retrouvera, en plus poussé, dans les automatisations (chapitres 12-13) et les sous-agents (chapitres 14-15).</p>
+
+      <h2>Premier aperçu des routines</h2>
+      <p>Une dernière brique à connaître avant de passer aux sites web : les <strong>routines</strong>. Elles permettent de déclencher automatiquement une suite d'actions selon un calendrier — par exemple, recevoir chaque matin à 9h un résumé des actualités pertinentes pour votre secteur. On les approfondira en détail au chapitre 12, mais sachez déjà qu'elles existent et qu'elles se créent via la commande <code>/schedule</code>.</p>
+
+      <div class="callout callout-succes fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Bonne pratique
+        </div>
+        <p>Demandez à Claude Code de créer un petit son de notification qui se déclenche chaque fois qu'il a besoin d'une autorisation, ou qu'il a terminé une tâche. Vous pouvez alors travailler sur autre chose en parallèle, sans avoir à surveiller l'écran en continu.</p>
+      </div>
+
+      <h3>FAQ</h3>
+      <div class="accordion fade-in">
+        <div class="accordion-item">
+          <div class="accordion-head">Combien de connecteurs devrais-je activer au départ ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="accordion-body"><div class="accordion-body-inner"><p>Commencez avec 2 à 3 connecteurs essentiels (par exemple Gmail + Notion + Calendar), et ajoutez-en au fur et à mesure de vos besoins réels. Activer trop de connecteurs d'un coup dilue le périmètre de votre assistant — une question qu'on approfondira au chapitre 14 sur les sous-agents.</p></div></div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-head">Un plugin remplace-t-il un connecteur + un skill installés séparément ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="accordion-body"><div class="accordion-body-inner"><p>Un plugin n'est qu'un raccourci pratique qui regroupe les deux. Vous pouvez tout aussi bien installer un connecteur et un skill séparément si vous voulez plus de granularité dans le contrôle.</p></div></div>
+        </div>
+      </div>
+
+      <div class="exercise-box fade-in">
+        <div class="exercise-label">Mini-défi</div>
+        <p>Activez 2 connecteurs pertinents pour votre quotidien (par exemple votre messagerie et votre agenda), puis demandez à votre Jarvis de vous faire un résumé combiné des deux en une seule requête. Observez comment il enchaîne les deux connecteurs sans aide supplémentaire.</p>
+      </div>
+
+      <h3>Quiz du chapitre</h3>
+      <div class="quiz-multi" data-chapter-id="07">
+        <div class="quiz-progress"></div>
+        <div class="quiz-step" data-index="0">
+          <div class="quiz-q">Qu'est-ce qui distingue un « skill » d'un « connecteur » ?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-correct="true">Le connecteur donne l'accès à une plateforme, le skill enseigne un comportement ou une expertise</div>
+            <div class="quiz-opt" data-correct="false" data-explain="C'est l'inverse : ce sont deux notions différentes et complémentaires.">Ce sont deux mots différents pour la même chose</div>
+            <div class="quiz-opt" data-correct="false" data-explain="Aucun des deux n'est réservé à un usage payant en particulier.">Le skill est toujours payant, le connecteur toujours gratuit</div>
+          </div>
+          <div class="quiz-feedback"></div>
+          <div class="quiz-nav"><button class="btn btn-primary quiz-next-btn" style="display:none;">Suivant<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="quiz-step" data-index="1" style="display:none;">
+          <div class="quiz-q">Quelle commande permet de créer son propre skill, guidé par Claude Code ?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-correct="false" data-explain="Cette commande sert à planifier des routines (chapitre 12).">/schedule</div>
+            <div class="quiz-opt" data-correct="true">/skill-creator</div>
+            <div class="quiz-opt" data-correct="false" data-explain="Cette commande sert à charger le contexte du Jarvis (chapitre 06).">/prime</div>
+          </div>
+          <div class="quiz-feedback"></div>
+          <div class="quiz-nav"><button class="btn btn-primary quiz-next-btn" style="display:none;">Terminer<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="quiz-result" style="display:none;">
+          <div class="score">0/2</div>
+          <p class="score-msg" style="color:var(--text-dim);"></p>
+        </div>
+      </div>
+
+      <div class="related-box">
+        <div class="related-title">Concepts liés</div>
+        <div class="related-links">
+          <a class="related-link" href="12-automatisation-niveaux.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> Routines en détail</a>
+          <a class="related-link" href="14-agents-sous-agents.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> Sous-agents spécialisés</a>
+        </div>
+      </div>
+
+      <div style="margin-top:40px;"><button class="btn btn-primary" id="mark-done-btn">Marquer ce chapitre comme terminé</button></div>
+
+      <div class="chapter-pager">
+        <a class="pager-link prev" href="06-jarvis-installation.html">
+          <div class="pager-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Précédent</div>
+          <div class="pager-title">Installer votre Jarvis</div>
+        </a>
+        <a class="pager-link next" href="08-site-web-concepts.html">
+          <div class="pager-eyebrow">Suivant <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="pager-title">Du code au web : 5 notions clés</div>
+        </a>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="../script.js"></script>
+</body>
+</html>

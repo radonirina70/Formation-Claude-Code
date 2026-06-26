@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>15 · Orchestrer avec Paperclip — Maîtriser Claude Code</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  .org-chart { margin: 32px 0; }
+  .org-level { display: flex; justify-content: center; gap: 20px; margin-bottom: 36px; position: relative; }
+  .org-node { background: var(--bg-card); border: 1.5px solid var(--border); border-radius: var(--r-md); padding: 14px 18px; text-align: center; min-width: 130px; }
+  .org-node.ceo { border-color: var(--signal); background: var(--signal-dim); }
+  .org-node .role { font-size: 12.5px; font-weight: 800; color: var(--text); }
+  .org-node .sub { font-size: 10.5px; color: var(--text-faint); margin-top: 2px; }
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-fill" id="topbar-fill"></div></div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-mount"></aside>
+
+  <main class="main">
+    <div class="mobile-topbar">
+      <button class="mobile-burger" id="mobile-burger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <span class="brand-name" style="font-size:13px;">Ch. 15</span>
+      <span style="width:22px;"></span>
+    </div>
+
+    <div class="content">
+      <div class="breadcrumb-top">
+        <a href="../index.html">Accueil</a><span>/</span><span>Agents IA</span><span>/</span><span>Chapitre 15</span>
+      </div>
+
+      <div class="eyebrow">Chapitre 15 · Cas pratique 5 (suite)</div>
+      <h1>Orchestrer avec Paperclip</h1>
+      <p class="lede">Un seul sous-agent se suit facilement depuis un terminal. Une dizaine devient vite le chaos. Paperclip est le tableau de bord qui transforme une collection d'agents dispersés en véritable organigramme d'entreprise piloté depuis un seul endroit.</p>
+
+      <div class="chapter-meta">
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 14 min de lecture</span>
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Prérequis : chapitre 14</span>
+      </div>
+
+      <h2>Pourquoi un dashboard devient nécessaire</h2>
+      <p>Tant qu'on a un ou deux sous-agents, gérer plusieurs terminaux ouverts côte à côte dans VS Code reste praticable. Mais dès qu'une équipe d'agents grandit — un agent contenu, un agent commercial, un agent support, chacun avec ses propres tâches en cours — il devient difficile de savoir qui fait quoi, où en est chaque tâche, et où se trouvent les erreurs éventuelles.</p>
+
+      <p><strong>Paperclip</strong> est un outil open source qui fonctionne comme un « plan de contrôle humain » pour le travail de vos agents IA : un dashboard visuel qui matérialise votre organigramme d'agents, leurs tâches, leur budget, et leur statut en temps réel.</p>
+
+      <h2>Les concepts clés de Paperclip</h2>
+
+      <div class="org-chart fade-in">
+        <div class="org-level">
+          <div class="org-node ceo">
+            <div class="role">Vous</div>
+            <div class="sub">objectif global de l'entreprise</div>
+          </div>
+        </div>
+        <div class="org-level">
+          <div class="org-node ceo">
+            <div class="role">Agent CEO</div>
+            <div class="sub">Jarvis principal</div>
+          </div>
+        </div>
+        <div class="org-level">
+          <div class="org-node"><div class="role">Agent CTO</div><div class="sub">technique</div></div>
+          <div class="org-node"><div class="role">Agent CMO</div><div class="sub">contenu / marketing</div></div>
+          <div class="org-node"><div class="role">Agent Support</div><div class="sub">relation client</div></div>
+        </div>
+      </div>
+
+      <table class="compare-table fade-in">
+        <tr><th>Concept</th><th>Ce qu'il apporte</th></tr>
+        <tr><td><strong>Organigramme d'agents</strong></td><td>Visualise qui dépend de qui (un agent CEO peut superviser un CTO, un CMO, etc.)</td></tr>
+        <tr><td><strong>Objectifs partagés</strong></td><td>Un objectif global d'entreprise, décliné en objectifs de projet, puis de tâche — tous les agents y contribuent et y ont accès</td></tr>
+        <tr><td><strong>Heartbeat</strong> (battement)</td><td>La fréquence à laquelle un agent « se réveille » pour vérifier son travail ou agir, même pendant que vous dormez</td></tr>
+        <tr><td><strong>Budget</strong></td><td>Une limite de dépense par agent, pour éviter qu'une tâche peu prioritaire ne consomme tout votre budget IA</td></tr>
+        <tr><td><strong>Inbox</strong></td><td>Une boîte de réception centralisée où chaque agent vous notifie une fois une tâche terminée, pour validation ou simple information</td></tr>
+      </table>
+
+      <div class="callout callout-retenir fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          À retenir
+        </div>
+        <p>Paperclip ne remplace pas Claude Code — c'est une surcouche de visualisation. La création, l'exécution et la logique restent entièrement gérées par Claude Code (ou un autre moteur agentique compatible). Paperclip se contente de rendre tout cela lisible, gérable, et accessible même depuis un téléphone.</p>
+      </div>
+
+      <h2>Installer Paperclip</h2>
+      <p>Même logique d'hébergement que pour n8n (chapitre 13) : un VPS auto-hébergé via un hébergeur comme Hostinger, avec Paperclip proposé en modèle d'installation. On crée ensuite un compte, on configure sa clé d'API Anthropic (ou on connecte directement son abonnement Claude existant), et on définit la mission globale de l'organisation — par exemple « devenir le cabinet de conseil IA de référence dans sa francophonie ».</p>
+
+      <div class="callout callout-cas fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+          Cas pratique : recruter sa première équipe
+        </div>
+        <p>Une fois l'objectif global défini, on crée un premier agent « CEO », propulsé par Claude Code, qu'on charge d'une première mission (par exemple : recruter un agent technique et établir un plan de recrutement). Cet agent CEO peut, à son tour, créer d'autres sous-agents (un CTO, par exemple) selon les besoins identifiés — exactement comme un dirigeant qui constitue son équipe.</p>
+        <p>Chaque nouvelle tâche se gère ensuite comme un ticket : on l'assigne à un agent, on définit sa priorité, on suit son avancement (à faire / en cours / en révision / terminé) — un fonctionnement proche d'un outil de gestion de projet classique, mais piloté par des agents IA plutôt que des humains.</p>
+      </div>
+
+      <h3>Gérer le coût comme un investissement</h3>
+      <p>Avec Paperclip, on peut fixer un budget maximal par agent (par exemple, jamais plus de 10€ pour l'agent rédacteur LinkedIn). C'est ce qui permet d'éviter les mauvaises surprises et de garder une vision claire sur ce que chaque rôle « coûte » réellement à l'organisation.</p>
+
+      <div class="callout callout-succes fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Changer de regard sur la dépense
+        </div>
+        <p>Il est facile d'oublier ce que représente vraiment l'IA en termes de valeur. Quelques dizaines ou centaines d'euros dépensés en consommation IA peuvent sembler chers vus isolément — mais ils restent dérisoires comparés au coût d'un employé humain équivalent. Voyez cette dépense comme un investissement dans une « machine » qui travaille, pas comme un coût jeté par la fenêtre.</p>
+      </div>
+
+      <h2>La règle des 95/5</h2>
+      <div class="callout callout-piege fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Le piège de l'outillage pour l'outillage
+        </div>
+        <p>La mise en place de Paperclip ne représente qu'environ 5% du travail global utile. Ne perdez jamais des jours entiers à peaufiner des sous-agents qui ne vous serviront qu'une seule fois dans votre vie. Concentrez 95% de votre énergie sur Claude Code lui-même et sur des sous-agents qui répondent à de vrais besoins récurrents — ne tombez pas dans le piège de passer plus de temps à organiser votre équipe qu'à la faire réellement travailler.</p>
+      </div>
+
+      <h3>FAQ</h3>
+      <div class="accordion fade-in">
+        <div class="accordion-item">
+          <div class="accordion-head">Paperclip fonctionne-t-il uniquement avec Claude Code ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="accordion-body"><div class="accordion-body-inner"><p>Non, Paperclip est conçu pour fonctionner avec plusieurs moteurs agentiques. Cela permet, en théorie, d'attribuer différents rôles à différents moteurs selon leurs forces respectives — même si, dans la pratique, Claude Code reste le choix recommandé par cette formation.</p></div></div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-head">Dois-je absolument utiliser Paperclip pour réussir avec les sous-agents ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="accordion-body"><div class="accordion-body-inner"><p>Non, absolument pas. Tant que votre équipe d'agents reste petite et gérable depuis VS Code, vous n'en avez pas besoin. Paperclip devient pertinent uniquement quand la complexité de gestion dépasse ce que le terminal permet de suivre confortablement.</p></div></div>
+        </div>
+      </div>
+
+      <div class="exercise-box fade-in">
+        <div class="exercise-label">Mini-défi</div>
+        <p>Dessinez (sur papier ou mentalement) l'organigramme d'agents IA qui serait utile à votre activité : qui serait le « CEO » (votre Jarvis), et quels rôles spécialisés viendraient en dessous ?</p>
+      </div>
+
+      <h3>Quiz du chapitre</h3>
+      <div class="quiz-multi" data-chapter-id="15">
+        <div class="quiz-progress"></div>
+        <div class="quiz-step" data-index="0">
+          <div class="quiz-q">Que représente le « heartbeat » d'un agent dans Paperclip ?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-correct="false" data-explain="Ce n'est pas un indicateur de consommation, mais de fréquence d'activité.">Le niveau de consommation budgétaire de l'agent</div>
+            <div class="quiz-opt" data-correct="true">La fréquence à laquelle l'agent se « réveille » pour agir ou vérifier son travail</div>
+            <div class="quiz-opt" data-correct="false" data-explain="Cela concerne l'organigramme, pas le heartbeat.">Le nombre de sous-agents qu'il supervise</div>
+          </div>
+          <div class="quiz-feedback"></div>
+          <div class="quiz-nav"><button class="btn btn-primary quiz-next-btn" style="display:none;">Suivant<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="quiz-step" data-index="1" style="display:none;">
+          <div class="quiz-q">Selon la règle des 95/5 évoquée dans ce chapitre, où doit se concentrer l'essentiel de votre effort ?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-correct="false" data-explain="C'est l'inverse de la règle énoncée dans ce chapitre.">95% sur la configuration de Paperclip, 5% sur Claude Code</div>
+            <div class="quiz-opt" data-correct="true">95% sur Claude Code et des sous-agents réellement utiles, 5% sur la visualisation/outillage</div>
+            <div class="quiz-opt" data-correct="false" data-explain="Le budget mensuel n'est pas la métrique mentionnée dans cette règle.">95% sur le suivi du budget mensuel</div>
+          </div>
+          <div class="quiz-feedback"></div>
+          <div class="quiz-nav"><button class="btn btn-primary quiz-next-btn" style="display:none;">Terminer<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="quiz-result" style="display:none;">
+          <div class="score">0/2</div>
+          <p class="score-msg" style="color:var(--text-dim);"></p>
+        </div>
+      </div>
+
+      <div class="related-box">
+        <div class="related-title">Concepts liés</div>
+        <div class="related-links">
+          <a class="related-link" href="14-agents-sous-agents.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> Sous-agents : votre équipe virtuelle</a>
+          <a class="related-link" href="16-opportunites-business.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> Transformer en opportunité</a>
+        </div>
+      </div>
+
+      <div style="margin-top:40px;"><button class="btn btn-primary" id="mark-done-btn">Marquer ce chapitre comme terminé</button></div>
+
+      <div class="chapter-pager">
+        <a class="pager-link prev" href="14-agents-sous-agents.html">
+          <div class="pager-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Précédent</div>
+          <div class="pager-title">Sous-agents : votre équipe virtuelle</div>
+        </a>
+        <a class="pager-link next" href="16-opportunites-business.html">
+          <div class="pager-eyebrow">Suivant <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="pager-title">Transformer en opportunité</div>
+        </a>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="../script.js"></script>
+</body>
+</html>

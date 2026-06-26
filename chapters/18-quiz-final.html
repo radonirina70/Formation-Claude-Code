@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>18 · Quiz final — Maîtriser Claude Code</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  .final-intro { text-align: center; padding: 40px 20px; }
+  .final-intro .big-icon { width: 64px; height: 64px; border-radius: 18px; background: var(--signal-dim); display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; }
+  .final-intro .big-icon svg { width: 32px; height: 32px; color: var(--signal-soft); }
+  #final-quiz-app { display: none; }
+  .fq-progress-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; margin-bottom: 28px; }
+  .fq-progress-fill { height: 100%; background: linear-gradient(90deg, var(--signal), var(--moss)); width: 0%; transition: width .3s ease; }
+  .fq-counter { font-family: var(--font-mono); font-size: 12px; color: var(--text-faint); text-align: right; margin-bottom: 8px; }
+  .certificate {
+    border: 2px solid var(--signal); border-radius: var(--r-lg); padding: 48px 36px; text-align: center;
+    background: radial-gradient(circle at 50% 0%, var(--signal-dim), transparent 70%);
+    margin: 32px 0;
+  }
+  .certificate .cert-badge { width: 64px; height: 64px; border-radius: 50%; background: var(--signal); display:flex; align-items:center; justify-content:center; margin: 0 auto 20px; }
+  .certificate .cert-badge svg { width: 32px; height: 32px; color: white; }
+  .certificate h2 { margin: 0 0 6px; }
+  .certificate .cert-name { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; color: var(--signal-soft); margin: 16px 0; }
+  .review-list { margin: 28px 0; }
+  .review-item { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .review-item:last-child { border-bottom: none; }
+  .review-item .ri-icon { width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .review-item.ok .ri-icon { background: var(--moss-dim); color: var(--moss); }
+  .review-item.ko .ri-icon { background: var(--ember-dim); color: var(--ember); }
+  .review-item .ri-icon svg { width: 13px; height: 13px; }
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-fill" id="topbar-fill"></div></div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-mount"></aside>
+
+  <main class="main">
+    <div class="mobile-topbar">
+      <button class="mobile-burger" id="mobile-burger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <span class="brand-name" style="font-size:13px;">Ch. 18</span>
+      <span style="width:22px;"></span>
+    </div>
+
+    <div class="content">
+      <div class="breadcrumb-top">
+        <a href="../index.html">Accueil</a><span>/</span><span>Bilan</span><span>/</span><span>Chapitre 18</span>
+      </div>
+
+      <div class="eyebrow">Chapitre 18 · Bilan final</div>
+      <h1>Quiz final</h1>
+      <p class="lede">25 questions pour valider l'ensemble du parcours, des fondations théoriques jusqu'aux équipes d'agents IA. Un score final, des recommandations personnalisées, et votre certificat de fin de formation.</p>
+
+      <div id="final-intro-block" class="final-intro fade-in">
+        <div class="big-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 1 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+        <h2>Prêt pour le bilan final ?</h2>
+        <p class="text-dim" style="max-width:48ch; margin:0 auto 28px;">25 questions, couvrant les 18 chapitres. Comptez environ 10 minutes. Vous obtiendrez un score, un détail des points à revoir, et un certificat de fin de formation si votre score est suffisant.</p>
+        <button class="btn btn-primary" id="start-final-quiz">Démarrer le quiz final
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+
+      <div id="final-quiz-app">
+        <div class="fq-counter"><span id="fq-current">1</span> / <span id="fq-total">25</span></div>
+        <div class="fq-progress-bar"><div class="fq-progress-fill" id="fq-progress-fill"></div></div>
+        <div class="quiz-box" data-mode="final" id="fq-question-box">
+          <div class="quiz-q" id="fq-question-text"></div>
+          <div class="quiz-options" id="fq-options"></div>
+          <div class="quiz-feedback" id="fq-feedback"></div>
+        </div>
+        <div class="quiz-nav">
+          <button class="btn btn-primary" id="fq-next-btn" style="display:none;">Suivant <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+
+      <div id="final-result-block" style="display:none;">
+        <div class="quiz-result" style="display:block;">
+          <div class="score" id="fq-final-score">0/25</div>
+          <p class="score-msg" id="fq-final-msg" style="color:var(--text-dim); font-size:15px;"></p>
+        </div>
+
+        <div id="certificate-block" style="display:none;">
+          <div class="certificate fade-in">
+            <div class="cert-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14z"/><path d="M8.21 13.89 7 23l5-3 5 3-1.21-9.12"/></svg></div>
+            <div class="eyebrow" style="justify-content:center;">Certificat de fin de formation</div>
+            <h2>Maîtriser Claude Code</h2>
+            <div class="cert-name">Formation complétée avec succès</div>
+            <p class="text-dim">18 chapitres &middot; 5 cas pratiques &middot; Assistant personnel, site web, application, automatisation et équipe d'agents IA</p>
+          </div>
+        </div>
+
+        <h3>Détail des réponses</h3>
+        <div class="review-list" id="fq-review-list"></div>
+
+        <div style="display:flex; gap:14px; margin-top:30px; flex-wrap:wrap;">
+          <button class="btn btn-ghost" id="fq-retry-btn">Refaire le quiz</button>
+          <a class="btn btn-primary" href="../index.html">Retour à l'accueil</a>
+        </div>
+      </div>
+
+      <div class="related-box">
+        <div class="related-title">Concepts liés</div>
+        <div class="related-links">
+          <a class="related-link" href="17-resume-general.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> Résumé général & glossaire</a>
+          <a class="related-link" href="16-opportunites-business.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> Transformer en opportunité</a>
+        </div>
+      </div>
+
+      <div class="chapter-pager">
+        <a class="pager-link prev" href="17-resume-general.html">
+          <div class="pager-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Précédent</div>
+          <div class="pager-title">Résumé général</div>
+        </a>
+        <a class="pager-link next" href="../index.html">
+          <div class="pager-eyebrow">Retour <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="pager-title">Accueil de la formation</div>
+        </a>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="../script.js"></script>
+<script>
+(function() {
+  "use strict";
+
+  const QUESTIONS = [
+    { ch: "01", q: "Qu'ont en commun l'écriture, l'imprimerie et internet ?", opts: ["Elles ont fait tomber une barrière entre ceux qui pouvaient faire quelque chose et ceux qui ne pouvaient pas", "Elles sont toutes apparues au 20e siècle", "Elles nécessitent toutes un abonnement payant"], correct: 0 },
+    { ch: "01", q: "Quel pourcentage d'employeurs prévoit de recruter des profils maîtrisant l'IA, selon le Forum économique mondial ?", opts: ["41%", "50%", "66%"], correct: 2 },
+    { ch: "02", q: "Dans l'analogie de la cuisine, à quoi correspond le code ?", opts: ["Au cuisinier", "À la liste d'instructions données au cuisinier", "Au client qui commande"], correct: 1 },
+    { ch: "02", q: "Quelle est la différence essentielle entre un site web et une application ?", opts: ["Le site web se consulte, l'application permet d'interagir", "Le site web nécessite toujours un compte utilisateur", "L'application ne contient jamais de base de données"], correct: 0 },
+    { ch: "03", q: "Quel produit Anthropic permet de créer sites, applications et équipes d'agents IA ?", opts: ["Claude (chat classique)", "Claude Cowork", "Claude Code"], correct: 2 },
+    { ch: "03", q: "La mémoire de Claude (chat) et de Claude Code est-elle partagée automatiquement ?", opts: ["Oui, toujours", "Non, ce sont deux mémoires distinctes"], correct: 1 },
+    { ch: "04", q: "Quelle capacité de Claude Code permet de construire une équipe d'agents IA ?", opts: ["Comprendre le français", "La capacité à devenir autonome sur une tâche confiée", "Les compétences spécialisées (skills)"], correct: 1 },
+    { ch: "04", q: "Quel environnement est recommandé pour tous les projets sérieux (sites, applis, automatisations) ?", opts: ["L'application Desktop", "Le terminal seul", "L'IDE (VS Code)"], correct: 2 },
+    { ch: "05", q: "Quel mode de permission est recommandé pour un débutant ?", opts: ["Mode automatique / Yolo", "Toujours demander", "Aucune permission nécessaire"], correct: 1 },
+    { ch: "05", q: "Qu'est-ce que le « prompt injection » ?", opts: ["Une fonctionnalité de personnalisation officielle", "Des instructions cachées malveillantes glissées dans une compétence externe", "Une technique pour accélérer les réponses"], correct: 1 },
+    { ch: "06", q: "Quel fichier contient les règles de comportement de l'assistant ?", opts: ["CLAUDE.md", "context.md", "history.md"], correct: 0 },
+    { ch: "06", q: "Quelle commande charge le contexte au début d'une session ?", opts: ["/start", "/prime", "/load"], correct: 1 },
+    { ch: "07", q: "Qu'est-ce qui distingue un skill d'un connecteur ?", opts: ["Le connecteur donne l'accès, le skill enseigne un comportement", "Ce sont deux mots pour la même chose", "Le skill est toujours payant"], correct: 0 },
+    { ch: "08", q: "Quel outil transforme le code stocké sur GitHub en site visible sur internet ?", opts: ["Git", "GitHub seul", "Netlify"], correct: 2 },
+    { ch: "08", q: "Où doit-on toujours placer ses clés API ?", opts: ["Dans la fenêtre de chat", "Dans le fichier .env, protégé par .gitignore", "Directement sur GitHub en public"], correct: 1 },
+    { ch: "09", q: "Quel outil reçoit le hand-off depuis Claude Design pour développer le site ?", opts: ["Netlify", "Claude Code", "GitHub"], correct: 1 },
+    { ch: "10", q: "Quel composant joue le rôle du « cerveau » d'une application ?", opts: ["Le front-end", "La base de données", "Le back-end (la logique)"], correct: 2 },
+    { ch: "10", q: "Dans l'analogie de la voiture, que représente le skateboard ?", opts: ["Le MVP, la version minimale qui résout déjà le problème", "La version finale du produit", "Le budget marketing"], correct: 0 },
+    { ch: "11", q: "Que fait Claude Code en Mode Plan avant de coder ?", opts: ["Il code immédiatement sans poser de questions", "Il explore le projet et présente un plan à valider", "Il déploie directement l'application"], correct: 1 },
+    { ch: "11", q: "Quelle étape doit précéder la mise en ligne d'une application avec comptes utilisateurs ?", opts: ["L'achat d'un nom de domaine", "La Security Review", "Le changement de palette de couleurs"], correct: 1 },
+    { ch: "12", q: "Quelle est la différence entre une routine « remote » et une tâche planifiée locale ?", opts: ["La routine remote fonctionne même ordinateur éteint", "Seule la tâche locale peut utiliser des connecteurs", "La routine remote est toujours gratuite"], correct: 0 },
+    { ch: "13", q: "Dans le duo Claude Code + n8n, quel est le rôle de n8n ?", opts: ["Il conçoit la logique de l'automatisation", "Il visualise le workflow et facilite sa maintenance", "Il remplace complètement Claude Code"], correct: 1 },
+    { ch: "14", q: "Qu'est-ce qui distingue un sous-agent d'un skill ?", opts: ["Le sous-agent a sa propre mémoire isolée, hors du fil principal", "Le sous-agent utilise toujours la même mémoire que Jarvis", "Seul le skill peut utiliser des connecteurs"], correct: 0 },
+    { ch: "15", q: "Que représente le « heartbeat » d'un agent dans Paperclip ?", opts: ["Son niveau de consommation budgétaire", "La fréquence à laquelle il se réveille pour agir", "Le nombre de sous-agents qu'il supervise"], correct: 1 },
+    { ch: "16", q: "Quelle voie est généralement recommandée pour démarrer, avec le risque le plus faible ?", opts: ["Freelance / Consultant", "Agence / Studio", "Produit / SaaS"], correct: 0 },
+  ];
+
+  let current = 0;
+  let answers = [];
+
+  function renderQuestion() {
+    const item = QUESTIONS[current];
+    document.getElementById("fq-current").textContent = current + 1;
+    document.getElementById("fq-total").textContent = QUESTIONS.length;
+    document.getElementById("fq-progress-fill").style.width = ((current) / QUESTIONS.length * 100) + "%";
+    document.getElementById("fq-question-text").textContent = item.q;
+    const optsWrap = document.getElementById("fq-options");
+    const letters = ["A", "B", "C"];
+    optsWrap.innerHTML = item.opts.map((opt, i) => `
+      <div class="quiz-opt" data-idx="${i}">
+        <span class="letter">${letters[i]}</span>
+        <span>${opt}</span>
+      </div>
+    `).join("");
+    document.getElementById("fq-feedback").classList.remove("show", "ok", "ko");
+    document.getElementById("fq-next-btn").style.display = "none";
+
+    optsWrap.querySelectorAll(".quiz-opt").forEach(optEl => {
+      optEl.addEventListener("click", () => handleAnswer(optEl, item));
+    });
+  }
+
+  function handleAnswer(optEl, item) {
+    if (answers[current] !== undefined) return;
+    const idx = parseInt(optEl.dataset.idx, 10);
+    const correct = idx === item.correct;
+    answers[current] = { chosen: idx, correct: correct };
+
+    document.querySelectorAll("#fq-options .quiz-opt").forEach(o => o.classList.add("locked"));
+    optEl.classList.add(correct ? "correct" : "wrong");
+    if (!correct) {
+      document.querySelector(`#fq-options .quiz-opt[data-idx="${item.correct}"]`).classList.add("correct");
+    }
+    const fb = document.getElementById("fq-feedback");
+    fb.textContent = correct ? "✓ Bonne réponse." : "✗ Réponse à revoir — voir le chapitre " + item.ch + ".";
+    fb.classList.add("show", correct ? "ok" : "ko");
+    document.getElementById("fq-next-btn").style.display = "inline-flex";
+  }
+
+  function nextQuestion() {
+    if (current < QUESTIONS.length - 1) {
+      current++;
+      renderQuestion();
+    } else {
+      showResults();
+    }
+  }
+
+  function showResults() {
+    document.getElementById("final-quiz-app").style.display = "none";
+    document.getElementById("fq-progress-fill").style.width = "100%";
+    const score = answers.filter(a => a && a.correct).length;
+    const pct = Math.round((score / QUESTIONS.length) * 100);
+
+    document.getElementById("final-result-block").style.display = "block";
+    document.getElementById("fq-final-score").textContent = score + "/" + QUESTIONS.length;
+
+    let msg;
+    if (pct >= 90) msg = "Excellent ! Vous maîtrisez l'ensemble de la formation.";
+    else if (pct >= 70) msg = "Très bon score. Quelques points méritent une relecture rapide.";
+    else if (pct >= 50) msg = "Bonne base, mais plusieurs chapitres méritent d'être revus avant de pratiquer sereinement.";
+    else msg = "Reprenez la formation chapitre par chapitre — la pratique sera plus solide avec ces bases consolidées.";
+    document.getElementById("fq-final-msg").textContent = msg;
+
+    if (pct >= 70) {
+      document.getElementById("certificate-block").style.display = "block";
+    }
+
+    const reviewList = document.getElementById("fq-review-list");
+    reviewList.innerHTML = QUESTIONS.map((item, i) => {
+      const a = answers[i];
+      const ok = a && a.correct;
+      return `
+        <div class="review-item ${ok ? 'ok' : 'ko'}">
+          <div class="ri-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              ${ok ? '<polyline points="20 6 9 17 4 12"/>' : '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'}
+            </svg>
+          </div>
+          <div>
+            <div style="font-size:13.5px; font-weight:600;">${item.q}</div>
+            <div style="font-size:12px; color:var(--text-faint); margin-top:2px;">Chapitre ${item.ch}${!ok ? ' — à revoir' : ''}</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    if (window.CCF && pct >= 70) {
+      window.CCF.markDone("18");
+    }
+  }
+
+  function resetQuiz() {
+    current = 0;
+    answers = [];
+    document.getElementById("final-result-block").style.display = "none";
+    document.getElementById("certificate-block").style.display = "none";
+    document.getElementById("final-quiz-app").style.display = "block";
+    renderQuestion();
+  }
+
+  document.getElementById("start-final-quiz").addEventListener("click", () => {
+    document.getElementById("final-intro-block").style.display = "none";
+    document.getElementById("final-quiz-app").style.display = "block";
+    renderQuestion();
+  });
+  document.getElementById("fq-next-btn").addEventListener("click", nextQuestion);
+  document.getElementById("fq-retry-btn").addEventListener("click", resetQuiz);
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>14 · Sous-agents : votre équipe virtuelle — Maîtriser Claude Code</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  .frontmatter-box { background: var(--ink); border: 1px solid var(--ink-border); border-radius: var(--r-md); padding: 20px 24px; margin: 28px 0; font-family: var(--font-mono); font-size: 13px; color: #D5D3E8; line-height: 1.9; }
+  .frontmatter-box .key { color: var(--signal-soft); }
+  .frontmatter-box .comment { color: var(--text-faint); }
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-fill" id="topbar-fill"></div></div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-mount"></aside>
+
+  <main class="main">
+    <div class="mobile-topbar">
+      <button class="mobile-burger" id="mobile-burger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <span class="brand-name" style="font-size:13px;">Ch. 14</span>
+      <span style="width:22px;"></span>
+    </div>
+
+    <div class="content">
+      <div class="breadcrumb-top">
+        <a href="../index.html">Accueil</a><span>/</span><span>Agents IA</span><span>/</span><span>Chapitre 14</span>
+      </div>
+
+      <div class="eyebrow">Chapitre 14 · Cas pratique 5</div>
+      <h1>Sous-agents : votre équipe virtuelle</h1>
+      <p class="lede">Le niveau supérieur de Claude Code : au lieu d'un seul assistant généraliste qui fait tout, vous recrutez une équipe d'employés virtuels, chacun spécialisé dans un rôle précis, avec son propre périmètre et sa propre mémoire.</p>
+
+      <div class="chapter-meta">
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 14 min de lecture</span>
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Important : ne se crée que dans le terminal ou l'IDE</span>
+      </div>
+
+      <h2>Sous-agent vs Jarvis vs skill : clarifier une fois pour toutes</h2>
+      <p>Ce chapitre introduit une nouvelle notion qui ressemble, en apparence, à ce qu'on a déjà vu — d'où l'importance d'un tableau de distinction clair.</p>
+
+      <table class="compare-table fade-in">
+        <tr><th>Notion</th><th>Qui l'utilise ?</th><th>Mémoire</th><th>Contexte de conversation</th></tr>
+        <tr>
+          <td><strong>Skill</strong></td>
+          <td>Votre Jarvis principal, dans la même conversation</td>
+          <td>Partagée avec Jarvis</td>
+          <td>Reste dans le fil de discussion en cours</td>
+        </tr>
+        <tr>
+          <td><strong>Jarvis (agent principal)</strong></td>
+          <td>Vous, directement</td>
+          <td>Globale, construite au chapitre 6</td>
+          <td>Le fil principal de votre travail</td>
+        </tr>
+        <tr style="background: var(--signal-dim);">
+          <td><strong>Sous-agent</strong></td>
+          <td>Appelé PAR Jarvis pour une tâche précise</td>
+          <td><span class="tag tag-signal">Isolée, propre au sous-agent</span></td>
+          <td><span class="tag tag-signal">Travaille à part, ne pollue pas votre fil principal</span></td>
+        </tr>
+      </table>
+
+      <div class="callout callout-retenir fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          La différence clé
+        </div>
+        <p>Un skill, c'est quelque chose que <em>votre Jarvis</em> utilise, dans <em>votre</em> conversation. Un sous-agent, c'est un <em>employé séparé</em> que Jarvis peut envoyer travailler de son côté, sur sa propre tâche, avec sa propre mémoire — et qui ne revient vous voir qu'une fois le travail terminé.</p>
+      </div>
+
+      <h2>L'analogie de la fiche de poste</h2>
+      <p>Imaginez que vous venez de recruter un employé spécialisé pour une tâche précise. Il a une fiche de poste, un périmètre d'action défini, et les outils nécessaires pour l'exécuter. Il ne fait pas « un peu de tout » — il fait <em>une chose</em>, très bien, parce que son périmètre est restreint et clair.</p>
+
+      <h2>Les 3 bénéfices des sous-agents</h2>
+      <div class="grid-3 fade-in">
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
+          <h4>1 · Productivité</h4>
+          <p>La réflexion et les itérations du sous-agent ne viennent pas remplir votre fenêtre de contexte principale. Vous gardez votre conversation propre et légère.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div>
+          <h4>2 · Spécialisation</h4>
+          <p>Un sous-agent expert sur une tâche unique donne des résultats plus pertinents qu'un généraliste qui doit gérer cinquante sujets à la fois.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <h4>3 · Contrôle & sécurité</h4>
+          <p>En limitant les connecteurs et permissions par sous-agent, une erreur ou une mauvaise interprétation reste cantonnée à son périmètre — elle ne peut pas affecter votre comptabilité si le sous-agent ne gère que votre contenu LinkedIn.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-piege fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Le risque d'un agent unique trop large
+        </div>
+        <p>Si un seul et même agent gère votre contenu, votre comptabilité et vos finances, une mauvaise interprétation sur une tâche de contenu pourrait théoriquement déclencher une action non désirée ailleurs, simplement parce qu'il a accès à tout. Plus le périmètre d'un agent est large, plus le risque d'erreur sur un sujet sensible augmente.</p>
+      </div>
+
+      <h2>Anatomie d'un sous-agent</h2>
+      <p>Techniquement, un sous-agent est défini dans un fichier unique, structuré en deux parties.</p>
+
+      <div class="frontmatter-box fade-in">
+<span class="comment"># --- Front-matter (la fiche de poste) ---</span>
+<span class="key">name:</span> redacteur-linkedin
+<span class="key">description:</span> Rédige du contenu LinkedIn dans le ton de la marque
+<span class="key">tools:</span> [web_search, notion, gmail]
+<span class="key">model:</span> sonnet
+<span class="key">color:</span> violet
+
+<span class="comment"># --- System prompt (le mode d'emploi détaillé) ---</span>
+Tu es un expert de la rédaction LinkedIn.
+Quand on te demande de rédiger un post :
+1. Lis le contexte fourni
+2. Identifie l'angle le plus impactant
+3. Rédige avec un hook fort + un CTA
+4. Garde le ton et le style de la marque
+      </div>
+
+      <table class="compare-table fade-in">
+        <tr><th>Élément</th><th>Rôle</th></tr>
+        <tr><td><strong>name</strong></td><td>L'identifiant du sous-agent</td></tr>
+        <tr><td><strong>description</strong></td><td>Explique à Jarvis quand déclencher ce sous-agent</td></tr>
+        <tr><td><strong>tools</strong></td><td>Les connecteurs/outils auxquels il a accès — et uniquement ceux-là</td></tr>
+        <tr><td><strong>model</strong></td><td>Le modèle utilisé (arbitrage coût/puissance vu au chapitre 12)</td></tr>
+        <tr><td><strong>system prompt</strong></td><td>Les instructions détaillées de comportement — le cœur du sous-agent</td></tr>
+      </table>
+
+      <h2>Créer son premier sous-agent</h2>
+      <div class="callout callout-cas fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+          Cas pratique : le rédacteur LinkedIn
+        </div>
+        <p>Avec la commande <code>/agent</code> (uniquement disponible dans le terminal ou l'IDE — pas dans l'application Desktop), on choisit « créer un nouveau sous-agent », puis on laisse Claude Code générer la fiche de poste à partir d'une description orale simple : « j'ai besoin d'un sous-agent spécialisé dans la création de contenu LinkedIn, capable de faire de la veille en ligne et d'aller chercher des idées dans mes transcriptions YouTube existantes, qui se déclenche quand je parle de créer un post LinkedIn ».</p>
+        <p>Claude Code propose ensuite les outils nécessaires, un modèle adapté (Sonnet suffit largement pour de la rédaction), une couleur d'identification, et une politique de mémoire (recommandé : par projet). Une fois validé, le sous-agent est prêt — il suffit de lui donner une tâche, et il revient avec un résultat fini, sans avoir pollué votre conversation principale.</p>
+      </div>
+
+      <div class="callout callout-succes fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          La boucle d'amélioration
+        </div>
+        <p>Avant de lancer un sous-agent sur une tâche, votre Jarvis principal peut d'abord affiner la demande avec vous (angle, audience cible, format) — un peu comme un chef de projet qui cadre le brief avant de le transmettre à l'employé concerné. Cette étape améliore nettement la qualité du résultat final.</p>
+      </div>
+
+      <h3>FAQ</h3>
+      <div class="accordion fade-in">
+        <div class="accordion-item">
+          <div class="accordion-head">Pourquoi les sous-agents ne se créent-ils pas dans l'application Desktop ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="accordion-body"><div class="accordion-body-inner"><p>Cette fonctionnalité de gestion avancée n'est disponible que dans le terminal ou l'IDE (VS Code) à ce stade — une raison supplémentaire pour laquelle cette formation vous a fait basculer sur VS Code dès le chapitre 8.</p></div></div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-head">Combien de sous-agents devrais-je créer pour commencer ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="accordion-body"><div class="accordion-body-inner"><p>Un seul, bien pensé et réellement utile, vaut largement mieux que dix créés sans réflexion. Commencez par un besoin précis et récurrent, puis étoffez votre équipe progressivement (chapitre 15 pour la gestion à plus grande échelle).</p></div></div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-head">Un sous-agent peut-il lui-même créer d'autres sous-agents ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="accordion-body"><div class="accordion-body-inner"><p>Oui, dans certains cas avancés (notamment via des plateformes d'orchestration comme Paperclip, voir chapitre 15) un sous-agent « manager » peut recruter ses propres sous-agents spécialisés selon les besoins du projet.</p></div></div>
+        </div>
+      </div>
+
+      <div class="exercise-box fade-in">
+        <div class="exercise-label">À faire maintenant</div>
+        <p>Créez un premier sous-agent simple et utile pour votre activité (rédacteur de contenu, veilleur d'actualité sectorielle, trieur de documents…). Donnez-lui un périmètre volontairement restreint, et testez-le sur une vraie tâche.</p>
+      </div>
+
+      <h3>Quiz du chapitre</h3>
+      <div class="quiz-multi" data-chapter-id="14">
+        <div class="quiz-progress"></div>
+        <div class="quiz-step" data-index="0">
+          <div class="quiz-q">Qu'est-ce qui distingue fondamentalement un sous-agent d'un skill ?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-correct="true">Le sous-agent a sa propre mémoire isolée et travaille hors de votre fil de conversation principal</div>
+            <div class="quiz-opt" data-correct="false" data-explain="C'est l'inverse : le sous-agent préserve justement votre contexte principal en travaillant à part.">Le sous-agent utilise toujours la même mémoire que Jarvis</div>
+            <div class="quiz-opt" data-correct="false" data-explain="Les deux peuvent utiliser des connecteurs.">Seul le skill peut utiliser des connecteurs</div>
+          </div>
+          <div class="quiz-feedback"></div>
+          <div class="quiz-nav"><button class="btn btn-primary quiz-next-btn" style="display:none;">Suivant<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="quiz-step" data-index="1" style="display:none;">
+          <div class="quiz-q">Pourquoi limiter les outils/connecteurs accessibles à un sous-agent ?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-correct="true">Pour réduire les risques : une erreur reste cantonnée à son périmètre spécifique</div>
+            <div class="quiz-opt" data-correct="false" data-explain="Cela n'a aucun rapport avec la consommation de stockage.">Pour économiser de l'espace de stockage</div>
+            <div class="quiz-opt" data-correct="false" data-explain="Le modèle se choisit séparément, indépendamment du nombre d'outils.">Parce que plus d'outils ralentit forcément le modèle utilisé</div>
+          </div>
+          <div class="quiz-feedback"></div>
+          <div class="quiz-nav"><button class="btn btn-primary quiz-next-btn" style="display:none;">Terminer<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="quiz-result" style="display:none;">
+          <div class="score">0/2</div>
+          <p class="score-msg" style="color:var(--text-dim);"></p>
+        </div>
+      </div>
+
+      <div class="related-box">
+        <div class="related-title">Concepts liés</div>
+        <div class="related-links">
+          <a class="related-link" href="15-agents-paperclip.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> Orchestrer avec Paperclip</a>
+          <a class="related-link" href="07-jarvis-connecteurs.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> Connecteurs & skills</a>
+        </div>
+      </div>
+
+      <div style="margin-top:40px;"><button class="btn btn-primary" id="mark-done-btn">Marquer ce chapitre comme terminé</button></div>
+
+      <div class="chapter-pager">
+        <a class="pager-link prev" href="13-automatisation-n8n.html">
+          <div class="pager-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Précédent</div>
+          <div class="pager-title">Automatisations avancées (n8n)</div>
+        </a>
+        <a class="pager-link next" href="15-agents-paperclip.html">
+          <div class="pager-eyebrow">Suivant <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="pager-title">Orchestrer avec Paperclip</div>
+        </a>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="../script.js"></script>
+</body>
+</html>

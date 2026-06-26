@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>17 · Résumé général — Maîtriser Claude Code</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  .commandments { list-style: none; padding: 0; margin: 28px 0; counter-reset: cmd; }
+  .commandments li { counter-increment: cmd; display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); align-items: flex-start; }
+  .commandments li:last-child { border-bottom: none; }
+  .commandments .cnum { font-family: var(--font-display); font-size: 22px; font-weight: 800; color: var(--signal-soft); width: 38px; flex-shrink: 0; }
+  .commandments .cnum::before { content: counter(cmd); }
+  .commandments .ctext strong { display: block; font-size: 14.5px; margin-bottom: 3px; }
+  .commandments .ctext span { font-size: 13.5px; color: var(--text-dim); }
+  .map-node { cursor: pointer; transition: opacity .15s ease; }
+  .map-node:hover { opacity: 0.85; }
+  .glossary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 28px 0; }
+  @media (max-width: 760px) { .glossary-grid { grid-template-columns: 1fr; } }
+  .gloss-item { padding: 14px 18px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-sm); }
+  .gloss-item strong { display: block; font-size: 13.5px; margin-bottom: 4px; color: var(--signal-soft); }
+  .gloss-item span { font-size: 13px; color: var(--text-dim); }
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-fill" id="topbar-fill"></div></div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-mount"></aside>
+
+  <main class="main">
+    <div class="mobile-topbar">
+      <button class="mobile-burger" id="mobile-burger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <span class="brand-name" style="font-size:13px;">Ch. 17</span>
+      <span style="width:22px;"></span>
+    </div>
+
+    <div class="content content-wide">
+      <div class="breadcrumb-top">
+        <a href="../index.html">Accueil</a><span>/</span><span>Bilan</span><span>/</span><span>Chapitre 17</span>
+      </div>
+
+      <div class="eyebrow">Chapitre 17 · Bilan</div>
+      <h1>Résumé général</h1>
+      <p class="lede">Toute la formation, condensée en une seule carte mentale, dix commandements, et un glossaire complet. Le chapitre à revisiter chaque fois que vous avez besoin de vous rafraîchir la mémoire.</p>
+
+      <div class="chapter-meta">
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 8 min de lecture</span>
+      </div>
+
+      <h2>La carte mentale complète</h2>
+      <p>Cliquez sur n'importe quel nœud pour retourner directement au chapitre correspondant.</p>
+
+      <div class="mindmap-wrap fade-in" style="overflow-x:auto;">
+        <svg viewBox="0 0 1000 520" xmlns="http://www.w3.org/2000/svg" style="min-width:900px;">
+          <circle cx="500" cy="260" r="70" fill="var(--signal-dim)" stroke="#7C5CFF" stroke-width="2"/>
+          <text x="500" y="254" text-anchor="middle" fill="var(--text)" font-size="15" font-weight="800">Maîtriser</text>
+          <text x="500" y="272" text-anchor="middle" fill="var(--text)" font-size="15" font-weight="800">Claude Code</text>
+
+          <!-- Fondations -->
+          <line x1="500" y1="195" x2="500" y2="90" stroke="var(--border)" stroke-width="1.5"/>
+          <a href="01-introduction.html"><g class="map-node">
+            <circle cx="500" cy="60" r="52" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="500" y="52" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">Fondations</text>
+            <text x="500" y="68" text-anchor="middle" fill="var(--text-faint)" font-size="9.5">Ch. 01-05</text>
+          </g></a>
+
+          <!-- Jarvis -->
+          <line x1="438" y1="220" x2="270" y2="140" stroke="var(--border)" stroke-width="1.5"/>
+          <a href="06-jarvis-installation.html"><g class="map-node">
+            <circle cx="220" cy="115" r="52" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="220" y="107" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">Assistant</text>
+            <text x="220" y="122" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">personnel</text>
+            <text x="220" y="138" text-anchor="middle" fill="var(--text-faint)" font-size="9.5">Ch. 06-07</text>
+          </g></a>
+
+          <!-- Site web -->
+          <line x1="442" y1="300" x2="220" y2="350" stroke="var(--border)" stroke-width="1.5"/>
+          <a href="08-site-web-concepts.html"><g class="map-node">
+            <circle cx="170" cy="375" r="52" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="170" y="367" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">Site web</text>
+            <text x="170" y="388" text-anchor="middle" fill="var(--text-faint)" font-size="9.5">Ch. 08-09</text>
+          </g></a>
+
+          <!-- Application -->
+          <line x1="500" y1="330" x2="500" y2="430" stroke="var(--border)" stroke-width="1.5"/>
+          <a href="10-app-concepts.html"><g class="map-node">
+            <circle cx="500" cy="460" r="52" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="500" y="452" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">Application</text>
+            <text x="500" y="473" text-anchor="middle" fill="var(--text-faint)" font-size="9.5">Ch. 10-11</text>
+          </g></a>
+
+          <!-- Automatisation -->
+          <line x1="558" y1="300" x2="780" y2="350" stroke="var(--border)" stroke-width="1.5"/>
+          <a href="12-automatisation-niveaux.html"><g class="map-node">
+            <circle cx="830" cy="375" r="52" fill="var(--bg-card)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="830" y="367" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">Automatisation</text>
+            <text x="830" y="388" text-anchor="middle" fill="var(--text-faint)" font-size="9.5">Ch. 12-13</text>
+          </g></a>
+
+          <!-- Agents -->
+          <line x1="562" y1="220" x2="730" y2="140" stroke="var(--border)" stroke-width="1.5"/>
+          <a href="14-agents-sous-agents.html"><g class="map-node">
+            <circle cx="780" cy="115" r="52" fill="var(--signal-dim)" stroke="var(--signal)" stroke-width="1.5"/>
+            <text x="780" y="107" text-anchor="middle" fill="var(--signal-soft)" font-size="11.5" font-weight="700">Agents IA</text>
+            <text x="780" y="122" text-anchor="middle" fill="var(--text-dim)" font-size="10">sous-agents</text>
+            <text x="780" y="138" text-anchor="middle" fill="var(--text-faint)" font-size="9.5">Ch. 14-15</text>
+          </g></a>
+
+          <!-- Business -->
+          <line x1="500" y1="190" x2="500" y2="60" stroke="transparent"/>
+          <a href="16-opportunites-business.html"><g class="map-node">
+            <circle cx="500" cy="460" r="0" fill="transparent"/>
+          </g></a>
+        </svg>
+      </div>
+
+      <div class="grid-3 fade-in" style="margin-top:8px;">
+        <a class="card" href="16-opportunites-business.html" style="text-decoration:none;">
+          <div class="card-icon" style="background:var(--gold-dim); color:var(--gold);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+          <h4>Business</h4>
+          <p>Freelance, agence, ou produit — chapitre 16</p>
+        </a>
+        <a class="card" href="17-resume-general.html" style="text-decoration:none;">
+          <div class="card-icon" style="background:var(--moss-dim); color:var(--moss);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+          <h4>Vous êtes ici</h4>
+          <p>Résumé général — chapitre 17</p>
+        </a>
+        <a class="card" href="18-quiz-final.html" style="text-decoration:none;">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 1 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+          <h4>Quiz final</h4>
+          <p>Validez l'ensemble de vos acquis — chapitre 18</p>
+        </a>
+      </div>
+
+      <h2>Les 10 commandements de Claude Code</h2>
+      <ol class="commandments fade-in">
+        <li><span class="cnum"></span><div class="ctext"><strong>Pratique en parallèle, jamais après.</strong><span>La théorie sans la pratique se retient mal — ouvrez votre ordinateur dès le premier cas d'usage.</span></div></li>
+        <li><span class="cnum"></span><div class="ctext"><strong>Reste en « toujours demander » au début.</strong><span>Le mode automatique attendra que vous maîtrisiez suffisamment l'outil pour le cadrer correctement.</span></div></li>
+        <li><span class="cnum"></span><div class="ctext"><strong>Aucune donnée sensible non anonymisée dans le chat.</strong><span>Noms clients, données médicales/bancaires, mots de passe : jamais.</span></div></li>
+        <li><span class="cnum"></span><div class="ctext"><strong>Les clés API vont dans .env, jamais dans le chat.</strong><span>Et toujours protégées par .gitignore pour éviter toute fuite.</span></div></li>
+        <li><span class="cnum"></span><div class="ctext"><strong>Installe ton Jarvis avant tout le reste.</strong><span>C'est le socle de contexte qui rend tous les cas pratiques suivants plus pertinents.</span></div></li>
+        <li><span class="cnum"></span><div class="ctext"><strong>Pense MVP, pas produit final.</strong><span>La version la plus simple qui résout déjà le problème, avant d'ajouter quoi que ce soit.</span></div></li>
+        <li><span class="cnum"></span><div class="ctext"><strong>Mode Plan pour tout projet complexe.</strong><span>Réfléchir avant de construire évite des heures de corrections inutiles.</span></div></li>
+        <li><span class="cnum"></span><div class="ctext"><strong>N'automatise que ce qui se répète vraiment.</strong><span>La règle des 3 répétitions évite de perdre du temps sur l'outillage pour l'outillage.</span></div></li>
+        <li><span class="cnum"></span><div class="ctext"><strong>Un sous-agent = un périmètre restreint.</strong><span>La spécialisation et le contrôle valent toujours mieux qu'un agent généraliste à qui l'on a tout donné.</span></div></li>
+        <li><span class="cnum"></span><div class="ctext"><strong>Ne présuppose jamais qu'une tâche est impossible.</strong><span>Demande toujours à Claude Code avant de conclure qu'il n'y arrivera pas — les capacités réelles dépassent souvent l'intuition.</span></div></li>
+      </ol>
+
+      <h2>Glossaire complet</h2>
+      <div class="glossary-grid fade-in">
+        <div class="gloss-item"><strong>Code</strong><span>Instructions précises données à l'ordinateur.</span></div>
+        <div class="gloss-item"><strong>Programme</strong><span>Ensemble d'instructions de code qui font quelque chose d'utile.</span></div>
+        <div class="gloss-item"><strong>Application</strong><span>Programme interactif (boutons, comptes, données).</span></div>
+        <div class="gloss-item"><strong>Site web</strong><span>Contenu consultable, accessible via une adresse internet.</span></div>
+        <div class="gloss-item"><strong>Serveur</strong><span>Machine qui tourne 24h/24 et répond aux requêtes des visiteurs.</span></div>
+        <div class="gloss-item"><strong>Base de données</strong><span>Lieu de stockage organisé des informations (comptes, historique…).</span></div>
+        <div class="gloss-item"><strong>Claude Code</strong><span>L'assistant IA capable de créer, gérer et automatiser via le langage naturel.</span></div>
+        <div class="gloss-item"><strong>Jarvis</strong><span>Le nom donné dans cette formation à votre assistant personnel configuré sur Claude Code.</span></div>
+        <div class="gloss-item"><strong>Connecteur</strong><span>Connexion à une plateforme externe (Gmail, Notion…).</span></div>
+        <div class="gloss-item"><strong>Skill</strong><span>Compétence/comportement enseigné à l'assistant.</span></div>
+        <div class="gloss-item"><strong>Routine</strong><span>Automatisation qui se déclenche seule, à intervalle régulier (idéalement en mode remote).</span></div>
+        <div class="gloss-item"><strong>Sous-agent</strong><span>Agent spécialisé, à mémoire isolée, déclenché par l'agent principal.</span></div>
+        <div class="gloss-item"><strong>Mode Plan</strong><span>Mode où l'assistant planifie en détail avant d'exécuter quoi que ce soit.</span></div>
+        <div class="gloss-item"><strong>MVP</strong><span>Version minimale d'un produit qui résout déjà le problème de base.</span></div>
+        <div class="gloss-item"><strong>Git / GitHub</strong><span>Système de sauvegarde locale (Git) et cloud (GitHub) du code.</span></div>
+        <div class="gloss-item"><strong>Netlify / Vercel</strong><span>Plateformes de déploiement qui rendent un site/une appli visible sur internet.</span></div>
+        <div class="gloss-item"><strong>Supabase</strong><span>Plateforme de base de données adaptée aux applications créées avec l'IA.</span></div>
+        <div class="gloss-item"><strong>n8n</strong><span>Outil open source de visualisation et d'orchestration d'automatisations.</span></div>
+        <div class="gloss-item"><strong>Paperclip</strong><span>Dashboard open source pour piloter une équipe de sous-agents IA.</span></div>
+        <div class="gloss-item"><strong>Security Review</strong><span>Audit de sécurité automatique avant la mise en ligne d'une application.</span></div>
+        <div class="gloss-item"><strong>Clé API</strong><span>Identifiant d'accès à un service tiers — toujours protégé, jamais collé dans le chat.</span></div>
+        <div class="gloss-item"><strong>Prompt injection</strong><span>Instructions malveillantes cachées dans une compétence ou connexion externe.</span></div>
+      </div>
+
+      <div class="exercise-box fade-in">
+        <div class="exercise-label">Avant de passer au quiz final</div>
+        <p>Relisez les 10 commandements une dernière fois. S'il y en a un que vous ne sauriez pas expliquer à quelqu'un d'autre avec vos propres mots, retournez consulter le chapitre correspondant avant le quiz.</p>
+      </div>
+
+      <div style="margin-top:40px;"><button class="btn btn-primary" id="mark-done-btn">Marquer ce chapitre comme terminé</button></div>
+
+      <div class="chapter-pager">
+        <a class="pager-link prev" href="16-opportunites-business.html">
+          <div class="pager-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Précédent</div>
+          <div class="pager-title">Transformer en opportunité</div>
+        </a>
+        <a class="pager-link next" href="18-quiz-final.html">
+          <div class="pager-eyebrow">Suivant <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="pager-title">Quiz final</div>
+        </a>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="../script.js"></script>
+</body>
+</html>

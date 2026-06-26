@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>09 · Créer et déployer son site — Maîtriser Claude Code</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  .timeline-steps { margin: 28px 0; }
+  .tstep { display: flex; gap: 18px; padding-bottom: 28px; position: relative; }
+  .tstep:not(:last-child)::before { content: ''; position: absolute; left: 17px; top: 36px; bottom: 0; width: 2px; background: var(--border); }
+  .tstep .tdot { width: 36px; height: 36px; border-radius: 50%; background: var(--signal-dim); color: var(--signal-soft); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-weight: 800; font-size: 13px; flex-shrink: 0; z-index: 1; }
+  .tstep .tbody h4 { margin: 4px 0 6px; font-size: 15px; }
+  .tstep .tbody p { font-size: 14px; color: var(--text-dim); margin: 0; }
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-fill" id="topbar-fill"></div></div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-mount"></aside>
+
+  <main class="main">
+    <div class="mobile-topbar">
+      <button class="mobile-burger" id="mobile-burger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <span class="brand-name" style="font-size:13px;">Ch. 09</span>
+      <span style="width:22px;"></span>
+    </div>
+
+    <div class="content">
+      <div class="breadcrumb-top">
+        <a href="../index.html">Accueil</a><span>/</span><span>Site web</span><span>/</span><span>Chapitre 09</span>
+      </div>
+
+      <div class="eyebrow">Chapitre 09 · Cas pratique 2 (suite)</div>
+      <h1>Créer et déployer son site</h1>
+      <p class="lede">De l'idée à un site réellement accessible sur internet, en 6 étapes. On va construire ensemble la marketplace d'une académie de formation IA — un projet réel, du brief jusqu'au nom de domaine personnalisé.</p>
+
+      <div class="chapter-meta">
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 14 min de lecture · 1-2h de pratique</span>
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Prérequis : chapitres 06 à 08</span>
+      </div>
+
+      <h2>Le projet : une marketplace d'experts IA</h2>
+      <p>Plutôt qu'un site générique (restaurant, salle de sport), nous allons construire quelque chose qui répond à un vrai besoin : une marketplace qui met en relation des experts IA formés avec des entreprises cherchant à intégrer l'intelligence artificielle dans leurs processus. Ce type de projet illustre bien la diversité des profils qui peuvent émerger d'une formation IA bien construite — du secteur de la restauration à l'immobilier, en passant par le recrutement.</p>
+
+      <h2>Les 6 étapes, de A à Z</h2>
+
+      <div class="timeline-steps fade-in">
+        <div class="tstep">
+          <div class="tdot">1</div>
+          <div class="tbody">
+            <h4>Le brief, rédigé par votre Jarvis</h4>
+            <p>Demandez à votre assistant (déjà chargé de contexte via <code>/prime</code>) de rédiger un prompt détaillé décrivant le site à créer. Comme il connaît déjà votre activité et vos objectifs, ce brief sera bien plus complet que ce que vous auriez écrit seul.</p>
+          </div>
+        </div>
+        <div class="tstep">
+          <div class="tdot">2</div>
+          <div class="tbody">
+            <h4>La maquette visuelle sur Claude Design</h4>
+            <p>Collez le prompt généré dans Claude Design. Astuce utile : donnez aussi un exemple visuel d'inspiration (par exemple une maquette trouvée sur une plateforme de design) pour orienter le style attendu — c'est souvent plus efficace qu'une description purement textuelle.</p>
+          </div>
+        </div>
+        <div class="tstep">
+          <div class="tdot">3</div>
+          <div class="tbody">
+            <h4>Le hand-off vers Claude Code</h4>
+            <p>Une fois la maquette validée sur Claude Design, un bouton dédié permet de « passer la main » à Claude Code. Une courte clé est générée et collée dans votre session Claude Code — il récupère alors automatiquement tous les fichiers de la maquette.</p>
+          </div>
+        </div>
+        <div class="tstep">
+          <div class="tdot">4</div>
+          <div class="tbody">
+            <h4>Le développement réel par Claude Code</h4>
+            <p>Claude Code transforme la maquette en site fonctionnel : il récupère les fichiers, les structure dans votre dossier de livrables, complète le code nécessaire, et vous prévient en cas de problème (lien qui ne s'ouvre pas, par exemple — il suffit de lui demander de vérifier).</p>
+          </div>
+        </div>
+        <div class="tstep">
+          <div class="tdot">5</div>
+          <div class="tbody">
+            <h4>Git → GitHub → Netlify</h4>
+            <p>Une fois le site fonctionnel en local, on sauvegarde avec Git, on crée un compte GitHub (clé d'accès générée dans les réglages développeur, collée dans le fichier <code>.env</code>), puis on connecte un compte Netlify à ce même GitHub. Claude Code peut piloter ce processus de bout en bout une fois les accès donnés.</p>
+          </div>
+        </div>
+        <div class="tstep">
+          <div class="tdot">6</div>
+          <div class="tbody">
+            <h4>Le nom de domaine personnalisé</h4>
+            <p>Achetez un nom de domaine (ou utilisez un sous-domaine existant), puis ajoutez l'enregistrement DNS fourni par Netlify chez votre fournisseur de domaine. Le délai de propagation peut prendre jusqu'à quelques heures — demandez à Claude Code de surveiller automatiquement jusqu'à ce que tout soit actif.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-cas fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+          Résultat du cas pratique
+        </div>
+        <p>En suivant ces 6 étapes, une landing page complète — hero, présentation du concept, section experts, processus en 4 étapes, formulaire de contact — a pu passer du premier prompt à une mise en ligne réelle avec nom de domaine personnalisé en l'espace d'une session de travail. Le texte (copywriting) et le design ont été générés ensemble par Claude Design à partir du seul brief fourni par Jarvis, sans rédaction manuelle supplémentaire.</p>
+      </div>
+
+      <h2>Connecter GitHub à Claude Code : les étapes concrètes</h2>
+      <div class="grid-2 fade-in">
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></div>
+          <h4>Créer la clé d'accès GitHub</h4>
+          <p>Dans GitHub → Settings → Developer settings → Personal access tokens. Donnez-lui un nom clair (ex. « connexion-jarvis-siteweb »), une expiration (ou « jamais » si vous êtes à l'aise), et les autorisations nécessaires (Claude Code vous indiquera lesquelles si vous lui montrez une capture d'écran des options).</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <h4>La coller au bon endroit</h4>
+          <p>Jamais dans le chat — toujours dans votre fichier <code>.env</code> (rappel du chapitre 08). Une fois sauvegardée là, dites simplement à Claude Code que la clé est disponible : il s'occupe de créer le dépôt (« repo ») et de pousser le code.</p>
+        </div>
+      </div>
+
+      <div class="callout callout-retenir fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Le mot « repo », démystifié
+        </div>
+        <p>Un « repo » (repository) sur GitHub, c'est simplement un dossier dans le cloud qui contient l'ensemble du code d'un projet — l'équivalent d'un dossier partagé pour vos fichiers de code, avec tout l'historique des versions en plus.</p>
+      </div>
+
+      <h2>Faire évoluer son site une fois en ligne</h2>
+      <p>Une fois le site déployé, vous n'avez généralement plus besoin de retoucher à GitHub ou Netlify manuellement — tout se pilote depuis Claude Code. Deux cas de figure se présentent :</p>
+
+      <table class="compare-table fade-in">
+        <tr><th>Type de changement</th><th>Où agir</th></tr>
+        <tr><td>Changement visuel majeur (mise en page, palette, structure complète)</td><td>Retourner sur Claude Design pour générer une nouvelle version, puis repasser par le hand-off</td></tr>
+        <tr><td>Petit ajustement (texte, couleur d'un bouton, correction)</td><td>Directement depuis Claude Code — il pousse la modification sur GitHub, et le site se met à jour automatiquement sur Netlify en quelques secondes</td></tr>
+      </table>
+
+      <h3>FAQ</h3>
+      <div class="accordion fade-in">
+        <div class="accordion-item">
+          <div class="accordion-head">Pourquoi passer par Claude Design plutôt que de demander directement à Claude Code de créer l'interface ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="accordion-body"><div class="accordion-body-inner"><p>Les deux fonctionnent. L'avantage de Claude Design pour un débutant, c'est la visualisation immédiate du résultat (couleurs, texte, mise en page) avant de passer au développement — plus simple à juger et à ajuster qu'un rendu en code brut.</p></div></div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-head">Combien de temps prend réellement le déploiement d'un nom de domaine ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="accordion-body"><div class="accordion-body-inner"><p>La propagation DNS peut prendre de quelques minutes à plusieurs heures selon le fournisseur. C'est normal — demandez simplement à Claude Code de vérifier périodiquement jusqu'à confirmation.</p></div></div>
+        </div>
+      </div>
+
+      <div class="exercise-box fade-in">
+        <div class="exercise-label">À faire maintenant</div>
+        <p>Choisissez une idée de site simple (portfolio, page de présentation d'une activité, événement) et suivez les 6 étapes de ce chapitre jusqu'au bout. Ne visez pas la perfection : l'objectif est de boucler le cycle complet une première fois.</p>
+      </div>
+
+      <h3>Quiz du chapitre</h3>
+      <div class="quiz-multi" data-chapter-id="09">
+        <div class="quiz-progress"></div>
+        <div class="quiz-step" data-index="0">
+          <div class="quiz-q">Quel outil reçoit le « hand-off » depuis Claude Design pour développer réellement le site ?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-correct="false" data-explain="Netlify intervient plus tard, pour le déploiement réel.">Netlify</div>
+            <div class="quiz-opt" data-correct="true">Claude Code</div>
+            <div class="quiz-opt" data-correct="false" data-explain="GitHub stocke le code, mais ne le développe pas.">GitHub</div>
+          </div>
+          <div class="quiz-feedback"></div>
+          <div class="quiz-nav"><button class="btn btn-primary quiz-next-btn" style="display:none;">Suivant<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="quiz-step" data-index="1" style="display:none;">
+          <div class="quiz-q">Pour un simple changement de texte sur un site déjà en ligne, où agir ?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-correct="true">Directement depuis Claude Code, qui pousse la modification automatiquement</div>
+            <div class="quiz-opt" data-correct="false" data-explain="Ce n'est pas nécessaire pour un petit ajustement — retourner sur Claude Design est réservé aux changements visuels majeurs.">Toujours retourner sur Claude Design</div>
+            <div class="quiz-opt" data-correct="false" data-explain="Il n'y a généralement pas besoin de modifier GitHub manuellement.">Modifier directement le fichier sur GitHub à la main</div>
+          </div>
+          <div class="quiz-feedback"></div>
+          <div class="quiz-nav"><button class="btn btn-primary quiz-next-btn" style="display:none;">Terminer<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="quiz-result" style="display:none;">
+          <div class="score">0/2</div>
+          <p class="score-msg" style="color:var(--text-dim);"></p>
+        </div>
+      </div>
+
+      <div class="related-box">
+        <div class="related-title">Concepts liés</div>
+        <div class="related-links">
+          <a class="related-link" href="08-site-web-concepts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> Les 5 notions clés</a>
+          <a class="related-link" href="10-app-concepts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> Application : concepts & MVP</a>
+        </div>
+      </div>
+
+      <div style="margin-top:40px;"><button class="btn btn-primary" id="mark-done-btn">Marquer ce chapitre comme terminé</button></div>
+
+      <div class="chapter-pager">
+        <a class="pager-link prev" href="08-site-web-concepts.html">
+          <div class="pager-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Précédent</div>
+          <div class="pager-title">Du code au web : 5 notions clés</div>
+        </a>
+        <a class="pager-link next" href="10-app-concepts.html">
+          <div class="pager-eyebrow">Suivant <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="pager-title">Application : concepts & MVP</div>
+        </a>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="../script.js"></script>
+</body>
+</html>

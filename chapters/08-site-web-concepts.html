@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>08 · Du code au web : 5 notions clés — Maîtriser Claude Code</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-fill" id="topbar-fill"></div></div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-mount"></aside>
+
+  <main class="main">
+    <div class="mobile-topbar">
+      <button class="mobile-burger" id="mobile-burger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <span class="brand-name" style="font-size:13px;">Ch. 08</span>
+      <span style="width:22px;"></span>
+    </div>
+
+    <div class="content">
+      <div class="breadcrumb-top">
+        <a href="../index.html">Accueil</a><span>/</span><span>Site web</span><span>/</span><span>Chapitre 08</span>
+      </div>
+
+      <div class="eyebrow">Chapitre 08 · Cas pratique 2</div>
+      <h1>Du code au web : 5 notions clés</h1>
+      <p class="lede">Avant de créer votre premier site, cinq notions techniques permettent de comprendre tout le chemin entre « du code sur votre ordinateur » et « un site visible par le monde entier ». Une fois comprises, vous les garderez toute votre vie.</p>
+
+      <div class="chapter-meta">
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 12 min de lecture</span>
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Niveau : aucun prérequis</span>
+      </div>
+
+      <h2>Pourquoi on bascule sur VS Code maintenant</h2>
+      <p>L'application Desktop était parfaite pour démarrer avec Jarvis. Mais dès qu'on commence à créer de vrais projets — sites, applications, équipes d'agents — elle montre ses limites. <strong>Visual Studio Code</strong> (VS Code) est un éditeur de fichiers gratuit, créé par Microsoft, utilisé par des millions de développeurs dans le monde. Rassurez-vous : vous n'allez jamais coder dedans vous-même — vous allez simplement vous en servir pour superviser le travail de Claude Code.</p>
+
+      <div class="grid-2 fade-in">
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h4>1 · Vous voyez tout</h4>
+          <p>Tous vos fichiers, organisés visuellement en dossiers, sans avoir à remonter une conversation pour retrouver un livrable.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+          <h4>2 · Édition directe</h4>
+          <p>Vous pouvez ouvrir et modifier n'importe quel fichier directement, aussi simplement qu'un document Word.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <h4>3 · Sécurité des clés API</h4>
+          <p>Un fichier dédié et jamais sauvegardé en ligne protège vos clés d'accès sensibles (détaillé plus bas).</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h4>4 · Plusieurs agents en parallèle</h4>
+          <p>Vous pouvez ouvrir plusieurs terminaux côte à côte pour faire travailler plusieurs assistants Claude Code en même temps (chapitre 14).</p>
+        </div>
+      </div>
+
+      <h2>Les 5 notions clés du déploiement web</h2>
+      <p>Pour développer et mettre en ligne un site web, on traverse systématiquement 5 grandes étapes — qui correspondent à 5 notions à comprendre une fois pour toutes.</p>
+
+      <div class="svg-figure fade-in">
+        <svg viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg">
+          <g>
+            <rect x="10" y="60" width="125" height="80" rx="12" fill="var(--bg-card)" stroke="var(--border)"/>
+            <text x="72" y="95" text-anchor="middle" font-size="22">💻</text>
+            <text x="72" y="120" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">Ordinateur</text>
+            <text x="72" y="134" text-anchor="middle" fill="var(--text-faint)" font-size="9.5">code local</text>
+          </g>
+          <path d="M138 100 L 170 100" stroke="var(--mist)" stroke-width="2" marker-end="url(#a8)"/>
+          <defs><marker id="a8" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--mist)"/></marker></defs>
+
+          <g>
+            <rect x="178" y="60" width="115" height="80" rx="12" fill="var(--bg-card)" stroke="var(--border)"/>
+            <text x="235" y="95" text-anchor="middle" font-size="22">📦</text>
+            <text x="235" y="120" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">Git</text>
+            <text x="235" y="134" text-anchor="middle" fill="var(--text-faint)" font-size="9.5">sauvegardes locales</text>
+          </g>
+          <path d="M296 100 L 328 100" stroke="var(--mist)" stroke-width="2" marker-end="url(#a8)"/>
+
+          <g>
+            <rect x="336" y="60" width="115" height="80" rx="12" fill="var(--bg-card)" stroke="var(--border)"/>
+            <text x="393" y="95" text-anchor="middle" font-size="22">🐙</text>
+            <text x="393" y="120" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">GitHub</text>
+            <text x="393" y="134" text-anchor="middle" fill="var(--text-faint)" font-size="9.5">stockage cloud</text>
+          </g>
+          <path d="M454 100 L 486 100" stroke="var(--signal)" stroke-width="2" marker-end="url(#a8s)"/>
+          <defs><marker id="a8s" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--signal)"/></marker></defs>
+
+          <g>
+            <rect x="494" y="60" width="115" height="80" rx="12" fill="var(--signal-dim)" stroke="var(--signal)"/>
+            <text x="551" y="95" text-anchor="middle" font-size="22">🚀</text>
+            <text x="551" y="120" text-anchor="middle" fill="var(--signal-soft)" font-size="11" font-weight="700">Netlify</text>
+            <text x="551" y="134" text-anchor="middle" fill="var(--text-dim)" font-size="9.5">mise en ligne</text>
+          </g>
+          <path d="M612 100 L 644 100" stroke="var(--moss)" stroke-width="2" marker-end="url(#a8m)"/>
+          <defs><marker id="a8m" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--moss)"/></marker></defs>
+
+          <g>
+            <rect x="652" y="60" width="100" height="80" rx="12" fill="var(--moss-dim)" stroke="var(--moss)"/>
+            <text x="702" y="95" text-anchor="middle" font-size="22">🌍</text>
+            <text x="702" y="120" text-anchor="middle" fill="var(--moss)" font-size="11" font-weight="700">Internet</text>
+            <text x="702" y="134" text-anchor="middle" fill="var(--text-dim)" font-size="9.5">visible partout</text>
+          </g>
+        </svg>
+        <div class="svg-caption">La chaîne complète, du code local à un site visible par le monde entier</div>
+      </div>
+
+      <h3>1 · Git — la sauvegarde de votre travail</h3>
+      <p>Git est un logiciel gratuit et open source qu'on installe sur son ordinateur. Il sauvegarde l'historique de tout ce que vous créez — exactement comme les points de sauvegarde dans un jeu vidéo. Si quelque chose casse, vous pouvez revenir à une version précédente (V1, V2, V3…).</p>
+
+      <h3>2 · GitHub — le cloud de vos sauvegardes</h3>
+      <p>GitHub est un service en ligne qui stocke vos sauvegardes Git dans le cloud. C'est l'équivalent d'un drive partagé, mais pour le code : vos fichiers restent accessibles même si votre ordinateur tombe en panne, et c'est ce qui permet de connecter votre code à d'autres plateformes (comme Netlify).</p>
+
+      <h3>3 · Netlify — la mise en ligne réelle</h3>
+      <p>Une fois votre code stocké sur GitHub, il n'est toujours pas accessible publiquement — il est seulement « en local » ou « dans le cloud privé ». Netlify est le service qui prend ce code et le transforme réellement en site web visible sur internet, avec son propre serveur. Connecté à GitHub et à Claude Code, chaque nouvelle modification poussée se met à jour automatiquement sur Netlify.</p>
+
+      <h3>4 · Le nom de domaine — votre adresse</h3>
+      <p>C'est l'adresse que l'on tape dans le navigateur pour arriver sur le site — l'équivalent d'une adresse postale, mais pour internet. Netlify fournit un lien aléatoire par défaut (par exemple <span class="mono">monsite.netlify.app</span>) ; on peut ensuite acheter un nom de domaine personnalisé (10 à 30€/an environ, chez des fournisseurs comme OVH, Squarespace…) et le connecter.</p>
+
+      <h3>5 · Les serveurs — le moteur</h3>
+      <p>Un serveur, c'est une machine — souvent regroupée dans des « data centers » — qui tourne 24h/24 et répond aux requêtes des visiteurs. Quand quelqu'un tape votre nom de domaine, une requête part vers le serveur qui héberge votre site, et celui-ci renvoie les fichiers nécessaires en une fraction de seconde. Avec Netlify, ce serveur est entièrement géré pour vous — vous n'avez rien à configurer.</p>
+
+      <div class="callout callout-retenir fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          À retenir, la chaîne complète
+        </div>
+        <p>Ordinateur (code local) → Git (sauvegarde locale) → GitHub (sauvegarde cloud) → Netlify (mise en ligne réelle, sur son propre serveur) → nom de domaine (adresse personnalisée). Une fois cette chaîne comprise, vous la garderez pour toujours — elle est quasiment identique pour les applications (chapitres 10-11).</p>
+      </div>
+
+      <h2>La règle absolue : les clés API ne vont jamais dans le chat</h2>
+      <p>Une <strong>clé API</strong> est une sorte de mot de passe qui autorise une plateforme à utiliser les services d'une autre (par exemple, autoriser votre site à utiliser les services de Google Maps). Le problème : si une clé API tombe dans de mauvaises mains, la personne malintentionnée peut l'utiliser à votre place — et c'est vous qui serez facturé pour sa consommation.</p>
+
+      <div class="callout callout-piege fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          L'erreur n°1 des débutants
+        </div>
+        <p>Coller une clé API directement dans la fenêtre de chat avec Claude. C'est l'erreur la plus fréquente chez les personnes non formées à la cybersécurité — et elle concerne tous les LLM, pas seulement Claude Code.</p>
+      </div>
+
+      <p>La solution : un fichier dédié, nommé <span class="mono">.env</span>, qui reste toujours en local sur votre ordinateur et qui est automatiquement exclu des sauvegardes Git grâce à un second fichier, <span class="mono">.gitignore</span>. Même si une sauvegarde fuite accidentellement vers GitHub, vos clés d'accès n'y figureront jamais.</p>
+
+      <div class="grid-2 fade-in">
+        <div class="card">
+          <div class="card-icon" style="background:var(--moss-dim); color:var(--moss);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <h4><span class="mono">.env</span></h4>
+          <p>Le fichier où vivent vos clés d'API (GitHub, Supabase, Stripe…). Toujours en local, jamais affiché dans le chat.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" style="background:var(--moss-dim); color:var(--moss);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h4><span class="mono">.gitignore</span></h4>
+          <p>La liste des fichiers que Git doit systématiquement ignorer lors des sauvegardes — le <span class="mono">.env</span> y figure toujours en premier.</p>
+        </div>
+      </div>
+
+      <h3>FAQ</h3>
+      <div class="accordion fade-in">
+        <div class="accordion-item">
+          <div class="accordion-head">Pourquoi ne pas tout faire directement depuis le terminal, sans VS Code ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="accordion-body"><div class="accordion-body-inner"><p>Le terminal n'offre qu'une seule fenêtre d'interaction : pas de vue d'ensemble des fichiers, pas d'édition directe, et une seule ligne de commande à la fois. Il reste utile pour des tâches ponctuelles très rapides, mais devient vite limitant pour des projets d'envergure (sites, applications, plusieurs agents en parallèle).</p></div></div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-head">Si je perds mon ordinateur, est-ce que je perds mon site ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="accordion-body"><div class="accordion-body-inner"><p>Non, justement grâce à GitHub : votre code est sauvegardé dans le cloud, accessible depuis n'importe quel autre ordinateur. C'est l'une des raisons principales d'utiliser cette chaîne d'outils plutôt que de tout garder uniquement en local.</p></div></div>
+        </div>
+      </div>
+
+      <div class="exercise-box fade-in">
+        <div class="exercise-label">Mini-défi</div>
+        <p>Reconstituez de mémoire la chaîne complète, dans l'ordre, sans regarder le schéma ci-dessus : de l'ordinateur jusqu'à un site visible sur internet avec son propre nom de domaine.</p>
+        <button class="solution-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg><span class="solution-toggle-text">Voir la réponse</span></button>
+        <div class="solution-body"><div class="solution-body-inner"><p>Ordinateur (code créé par Claude Code) → Git (sauvegarde locale) → GitHub (sauvegarde cloud) → Netlify (connecté à GitHub, met le site en ligne sur son serveur) → Nom de domaine (acheté séparément, connecté à Netlify).</p></div></div>
+      </div>
+
+      <h3>Quiz du chapitre</h3>
+      <div class="quiz-multi" data-chapter-id="08">
+        <div class="quiz-progress"></div>
+        <div class="quiz-step" data-index="0">
+          <div class="quiz-q">Quel outil transforme réellement le code stocké sur GitHub en site visible sur internet ?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-correct="false" data-explain="Git ne fait que sauvegarder localement, il ne met rien en ligne.">Git</div>
+            <div class="quiz-opt" data-correct="false" data-explain="GitHub stocke le code dans le cloud, mais ne le rend pas visible publiquement par lui-même.">GitHub seul</div>
+            <div class="quiz-opt" data-correct="true">Netlify</div>
+          </div>
+          <div class="quiz-feedback"></div>
+          <div class="quiz-nav"><button class="btn btn-primary quiz-next-btn" style="display:none;">Suivant<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="quiz-step" data-index="1" style="display:none;">
+          <div class="quiz-q">Où doit-on toujours placer ses clés API, et jamais ailleurs ?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-correct="false" data-explain="C'est précisément l'erreur n°1 à ne jamais commettre.">Directement dans la fenêtre de chat avec Claude</div>
+            <div class="quiz-opt" data-correct="true">Dans le fichier .env, protégé par .gitignore</div>
+            <div class="quiz-opt" data-correct="false" data-explain="GitHub étant accessible en ligne, ce n'est jamais un bon endroit pour des clés sensibles.">Directement sur GitHub en public</div>
+          </div>
+          <div class="quiz-feedback"></div>
+          <div class="quiz-nav"><button class="btn btn-primary quiz-next-btn" style="display:none;">Terminer<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="quiz-result" style="display:none;">
+          <div class="score">0/2</div>
+          <p class="score-msg" style="color:var(--text-dim);"></p>
+        </div>
+      </div>
+
+      <div class="related-box">
+        <div class="related-title">Concepts liés</div>
+        <div class="related-links">
+          <a class="related-link" href="09-site-web-pratique.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> Créer et déployer son site</a>
+          <a class="related-link" href="10-app-concepts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> Anatomie d'une application</a>
+        </div>
+      </div>
+
+      <div style="margin-top:40px;"><button class="btn btn-primary" id="mark-done-btn">Marquer ce chapitre comme terminé</button></div>
+
+      <div class="chapter-pager">
+        <a class="pager-link prev" href="07-jarvis-connecteurs.html">
+          <div class="pager-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Précédent</div>
+          <div class="pager-title">Connecteurs, skills & routines</div>
+        </a>
+        <a class="pager-link next" href="09-site-web-pratique.html">
+          <div class="pager-eyebrow">Suivant <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="pager-title">Créer et déployer son site</div>
+        </a>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="../script.js"></script>
+</body>
+</html>

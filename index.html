@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maîtriser Claude Code — Formation complète</title>
+<meta name="description" content="La formation complète pour maîtriser Claude Code, de zéro à la création de sites, d'applications, d'automatisations et d'équipes d'agents IA.">
+<link rel="stylesheet" href="style.css">
+<style>
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 16px; border-radius: var(--r-pill);
+    background: var(--bg-card); border: 1px solid var(--border);
+    font-size: 12.5px; font-family: var(--font-mono); color: var(--text-dim);
+    margin-bottom: 28px;
+  }
+  .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--moss); box-shadow: 0 0 0 3px var(--moss-dim); }
+  .barrier-strip {
+    display: flex; align-items: stretch; gap: 0; margin: 70px auto 0; max-width: 980px; padding: 0 32px;
+    overflow-x: auto;
+  }
+  .barrier-card {
+    flex: 1; min-width: 180px; padding: 22px 18px; position: relative;
+    border-top: 1px solid var(--border);
+  }
+  .barrier-card::before {
+    content: ''; position: absolute; top: -1px; left: 0; width: 0%; height: 2px;
+    background: var(--signal); transition: width .6s ease;
+  }
+  .barrier-card.in-view::before { width: 100%; }
+  .barrier-year { font-family: var(--font-mono); font-size: 11.5px; color: var(--signal-soft); margin-bottom: 8px; }
+  .barrier-card h4 { font-size: 14.5px; margin: 0 0 6px; }
+  .barrier-card p { font-size: 12.5px; color: var(--text-faint); margin: 0; }
+  .section-label { text-align: center; font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--signal-soft); margin: 0 0 8px; }
+  .section-title { text-align: center; font-size: clamp(1.6rem, 3.5vw, 2.1rem); margin: 0 0 50px; }
+  .home-cta-block { text-align: center; margin: 100px auto 0; padding: 60px 32px; max-width: 720px; }
+  .home-cta-block .card-icon { margin: 0 auto 18px; }
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-fill" id="topbar-fill"></div></div>
+
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-mount"></aside>
+
+  <main class="main">
+    <div class="mobile-topbar">
+      <button class="mobile-burger" id="mobile-burger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <span class="brand-name" style="font-size:13px;">Maîtriser Claude Code</span>
+      <span style="width:22px;"></span>
+    </div>
+
+    <section class="hero fade-in">
+      <div class="hero-badge"><span class="dot"></span> Formation complète &middot; 18 chapitres &middot; 2026</div>
+      <h1>Maîtriser Claude&nbsp;Code,<br>de zéro à l'autonomie totale.</h1>
+      <p class="lede">Un parcours interactif pour apprendre à transformer Claude Code en assistant personnel, en usine à sites web et applications, en moteur d'automatisation et en véritable équipe d'agents IA — même si vous n'avez jamais écrit une ligne de code.</p>
+      <div class="hero-cta">
+        <a href="chapters/01-introduction.html" class="btn btn-primary">
+          Commencer la formation
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#sommaire" class="btn btn-ghost">Voir le sommaire</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num">18</div><div class="label">Chapitres</div></div>
+        <div class="hero-stat"><div class="num">5</div><div class="label">Cas pratiques</div></div>
+        <div class="hero-stat"><div class="num">100+</div><div class="label">Concepts illustrés</div></div>
+        <div class="hero-stat"><div class="num">0€</div><div class="label">Code requis</div></div>
+      </div>
+    </section>
+
+    <div class="section-label fade-in" style="margin-top:90px;">Le contexte</div>
+    <h2 class="section-title fade-in">Une barrière tombe tous les siècles. La prochaine, c'est maintenant.</h2>
+    <div class="barrier-strip">
+      <div class="barrier-card fade-in">
+        <div class="barrier-year">~ -3200</div>
+        <h4>L'écriture</h4>
+        <p>Le savoir peut survivre à la mémoire d'une seule personne.</p>
+      </div>
+      <div class="barrier-card fade-in">
+        <div class="barrier-year">1450</div>
+        <h4>L'imprimerie</h4>
+        <p>Les livres quittent l'élite religieuse pour devenir accessibles à tous.</p>
+      </div>
+      <div class="barrier-card fade-in">
+        <div class="barrier-year">1995</div>
+        <h4>Internet</h4>
+        <p>L'information mondiale entre dans chaque salon, instantanément.</p>
+      </div>
+      <div class="barrier-card fade-in" style="border-top-color: var(--signal);">
+        <div class="barrier-year" style="color:var(--signal-soft); font-weight:700;">2026</div>
+        <h4>La création numérique</h4>
+        <p>Créer un site, une appli ou une automatisation ne demande plus d'être développeur.</p>
+      </div>
+    </div>
+
+    <div class="section-label fade-in" style="margin-top:110px;">Le parcours</div>
+    <h2 class="section-title fade-in">Trois chemins, un seul outil.</h2>
+    <div class="path-grid">
+      <div class="path-card fade-in">
+        <div class="path-num">01 — Comprendre</div>
+        <h4>Les fondations</h4>
+        <p style="font-size:14px; color:var(--text-dim);">Le vocabulaire, l'écosystème Claude, les 5 capacités de Claude Code et les règles de sécurité à connaître avant de toucher au clavier.</p>
+      </div>
+      <div class="path-card fade-in">
+        <div class="path-num">02 — Pratiquer</div>
+        <h4>5 cas d'usage concrets</h4>
+        <p style="font-size:14px; color:var(--text-dim);">Assistant personnel, site web, application complète, automatisations et équipe d'agents IA — pas à pas, du brief au déploiement.</p>
+      </div>
+      <div class="path-card fade-in">
+        <div class="path-num">03 — Transformer</div>
+        <h4>Une opportunité</h4>
+        <p style="font-size:14px; color:var(--text-dim);">Freelance, agence ou produit : comment transformer cette nouvelle compétence en activité concrète.</p>
+      </div>
+    </div>
+
+    <div id="sommaire" class="home-toc fade-in">
+      <div class="section-label" style="margin-top:60px;">Sommaire complet</div>
+      <h2 class="section-title">Les 18 chapitres</h2>
+
+      <div class="home-toc-part">
+        <div class="home-toc-part-label">Partie 1 — Fondations</div>
+        <a class="home-toc-item" href="chapters/01-introduction.html"><span class="n">01</span><span class="t">La barrière qui tombe</span><span class="d">Contexte & enjeux</span></a>
+        <a class="home-toc-item" href="chapters/02-fondations.html"><span class="n">02</span><span class="t">Code, programme, appli, site, serveur</span><span class="d">Vocabulaire</span></a>
+        <a class="home-toc-item" href="chapters/03-ecosysteme-claude.html"><span class="n">03</span><span class="t">L'écosystème Claude</span><span class="d">Chat, Cowork, Code</span></a>
+        <a class="home-toc-item" href="chapters/04-capacites-acces.html"><span class="n">04</span><span class="t">5 capacités & 3 lieux d'accès</span><span class="d">Comprendre l'outil</span></a>
+        <a class="home-toc-item" href="chapters/05-securite-rgpd.html"><span class="n">05</span><span class="t">Sécurité, RGPD & confiance</span><span class="d">À lire avant de pratiquer</span></a>
+      </div>
+
+      <div class="home-toc-part">
+        <div class="home-toc-part-label">Partie 2 — Cas pratique : Assistant personnel</div>
+        <a class="home-toc-item" href="chapters/06-jarvis-installation.html"><span class="n">06</span><span class="t">Installer votre Jarvis</span><span class="d">CLAUDE.md, contexte, historique</span></a>
+        <a class="home-toc-item" href="chapters/07-jarvis-connecteurs.html"><span class="n">07</span><span class="t">Connecteurs, skills & routines</span><span class="d">Donner des mains à Jarvis</span></a>
+      </div>
+
+      <div class="home-toc-part">
+        <div class="home-toc-part-label">Partie 3 — Cas pratique : Site web</div>
+        <a class="home-toc-item" href="chapters/08-site-web-concepts.html"><span class="n">08</span><span class="t">Du code au web : 5 notions clés</span><span class="d">Git, GitHub, Netlify, domaine, serveurs</span></a>
+        <a class="home-toc-item" href="chapters/09-site-web-pratique.html"><span class="n">09</span><span class="t">Créer et déployer son site</span><span class="d">Du brief à la mise en ligne</span></a>
+      </div>
+
+      <div class="home-toc-part">
+        <div class="home-toc-part-label">Partie 4 — Cas pratique : Application</div>
+        <a class="home-toc-item" href="chapters/10-app-concepts.html"><span class="n">10</span><span class="t">Application : concepts & MVP</span><span class="d">Front-end, back-end, base de données</span></a>
+        <a class="home-toc-item" href="chapters/11-app-pratique.html"><span class="n">11</span><span class="t">Développer son MVP de A à Z</span><span class="d">Mode plan, Supabase, Vercel</span></a>
+      </div>
+
+      <div class="home-toc-part">
+        <div class="home-toc-part-label">Partie 5 — Cas pratique : Automatisation</div>
+        <a class="home-toc-item" href="chapters/12-automatisation-niveaux.html"><span class="n">12</span><span class="t">Automatiser : niveaux 1 et 2</span><span class="d">Skills, commandes, routines</span></a>
+        <a class="home-toc-item" href="chapters/13-automatisation-n8n.html"><span class="n">13</span><span class="t">Automatisations avancées</span><span class="d">n8n & livraison client</span></a>
+      </div>
+
+      <div class="home-toc-part">
+        <div class="home-toc-part-label">Partie 6 — Cas pratique : Agents IA</div>
+        <a class="home-toc-item" href="chapters/14-agents-sous-agents.html"><span class="n">14</span><span class="t">Sous-agents : votre équipe virtuelle</span><span class="d">Spécialisation & contrôle</span></a>
+        <a class="home-toc-item" href="chapters/15-agents-paperclip.html"><span class="n">15</span><span class="t">Orchestrer avec Paperclip</span><span class="d">Le dashboard de votre équipe IA</span></a>
+      </div>
+
+      <div class="home-toc-part">
+        <div class="home-toc-part-label">Partie 7 — Bilan</div>
+        <a class="home-toc-item" href="chapters/16-opportunites-business.html"><span class="n">16</span><span class="t">Transformer en opportunité</span><span class="d">Freelance, agence, produit</span></a>
+        <a class="home-toc-item" href="chapters/17-resume-general.html"><span class="n">17</span><span class="t">Résumé général</span><span class="d">Carte mentale complète</span></a>
+        <a class="home-toc-item" href="chapters/18-quiz-final.html"><span class="n">18</span><span class="t">Quiz final</span><span class="d">Validez vos acquis</span></a>
+      </div>
+    </div>
+
+    <div class="home-cta-block fade-in">
+      <div class="card-icon" style="width:48px;height:48px;">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+      </div>
+      <h2 style="margin-top:0;">Prêt à commencer ?</h2>
+      <p class="text-dim">Ouvrez votre ordinateur, fermez vos autres onglets, et lancez le premier chapitre. La pratique commence dès la fin de la partie théorique.</p>
+      <a href="chapters/01-introduction.html" class="btn btn-primary" style="margin-top:10px;">Commencer maintenant</a>
+    </div>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

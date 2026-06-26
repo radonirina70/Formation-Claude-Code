@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>01 · La barrière qui tombe — Maîtriser Claude Code</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-fill" id="topbar-fill"></div></div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-mount"></aside>
+
+  <main class="main">
+    <div class="mobile-topbar">
+      <button class="mobile-burger" id="mobile-burger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <span class="brand-name" style="font-size:13px;">Ch. 01</span>
+      <span style="width:22px;"></span>
+    </div>
+
+    <div class="content">
+      <div class="breadcrumb-top">
+        <a href="../index.html">Accueil</a><span>/</span><span>Fondations</span><span>/</span><span>Chapitre 01</span>
+      </div>
+
+      <div class="eyebrow">Chapitre 01 · Fondations</div>
+      <h1>La barrière qui tombe</h1>
+      <p class="lede">Pourquoi 2026 ressemble à l'invention de l'écriture, à l'imprimerie ou à l'arrivée d'internet — et pourquoi cette fois, c'est vous qui êtes du bon côté de l'histoire.</p>
+
+      <div class="chapter-meta">
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 9 min de lecture</span>
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Niveau : aucun prérequis</span>
+      </div>
+
+      <h2>Le motif qui revient depuis 5000 ans</h2>
+      <p>Si vous regardez l'histoire de l'humanité avec un peu de recul, un motif revient sans cesse à chaque grand basculement de civilisation : <strong>une barrière tombe</strong>. Une barrière qui, pendant des décennies — parfois des siècles — séparait deux groupes de personnes : ceux qui pouvaient faire quelque chose, et ceux qui ne le pouvaient pas.</p>
+
+      <p>L'invention de l'écriture, par exemple, a fait tomber une barrière énorme : le savoir n'était plus prisonnier de la mémoire d'une seule personne, il pouvait se transmettre. L'imprimerie a fait tomber une autre barrière : les livres, jusque-là réservés à une élite religieuse, sont devenus accessibles à tout le monde. Plus récemment, dans les années 1990, internet a fait tomber une troisième barrière : l'information mondiale est devenue accessible depuis n'importe quel salon.</p>
+
+      <p>Chacun de ces basculements a créé des opportunités gigantesques — mais uniquement pour celles et ceux qui ont compris le moment qu'ils vivaient, suffisamment tôt pour en tirer parti.</p>
+
+      <div class="svg-figure fade-in">
+        <svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="timelineGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#7C5CFF" stop-opacity="0.15"/>
+              <stop offset="100%" stop-color="#7C5CFF" stop-opacity="0.9"/>
+            </linearGradient>
+          </defs>
+          <line x1="40" y1="160" x2="660" y2="160" stroke="var(--border)" stroke-width="2"/>
+          <line x1="40" y1="160" x2="660" y2="160" stroke="url(#timelineGrad)" stroke-width="2"/>
+
+          <g>
+            <circle cx="100" cy="160" r="7" fill="var(--bg)" stroke="#7C5CFF" stroke-width="2.5"/>
+            <text x="100" y="130" text-anchor="middle" fill="var(--text-dim)" font-size="12" font-family="monospace">−3200</text>
+            <text x="100" y="190" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">Écriture</text>
+          </g>
+          <g>
+            <circle cx="270" cy="160" r="7" fill="var(--bg)" stroke="#7C5CFF" stroke-width="2.5"/>
+            <text x="270" y="130" text-anchor="middle" fill="var(--text-dim)" font-size="12" font-family="monospace">1450</text>
+            <text x="270" y="190" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">Imprimerie</text>
+          </g>
+          <g>
+            <circle cx="440" cy="160" r="7" fill="var(--bg)" stroke="#7C5CFF" stroke-width="2.5"/>
+            <text x="440" y="130" text-anchor="middle" fill="var(--text-dim)" font-size="12" font-family="monospace">1995</text>
+            <text x="440" y="190" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">Internet</text>
+          </g>
+          <g>
+            <circle cx="610" cy="160" r="11" fill="#7C5CFF">
+              <animate attributeName="r" values="11;15;11" dur="2.4s" repeatCount="indefinite"/>
+              <animate attributeName="opacity" values="1;0.6;1" dur="2.4s" repeatCount="indefinite"/>
+            </circle>
+            <text x="610" y="125" text-anchor="middle" fill="#9B82FF" font-size="13" font-family="monospace" font-weight="700">2026</text>
+            <text x="610" y="190" text-anchor="middle" fill="var(--text)" font-size="13.5" font-weight="800">Création numérique</text>
+          </g>
+        </svg>
+        <div class="svg-caption">Chaque barrière qui tombe ouvre une fenêtre d'opportunité pour ceux qui agissent tôt</div>
+      </div>
+
+      <h2>La barrière qui tombe en ce moment</h2>
+      <p>Pendant cinquante ans, savoir créer des outils numériques — des sites, des applications, des programmes, des automatisations — était réservé à un groupe précis : les développeurs. Si vous n'étiez pas développeur, vous pouviez <em>utiliser</em> ces outils, mais jamais en <em>créer</em>. Vous étiez condamné au rôle de consommateur.</p>
+
+      <p>Cette barrière vient de tomber. Avec Claude Code, n'importe qui — peu importe son niveau technique — peut aujourd'hui créer des outils numériques qui auraient demandé, il y a moins de deux ans, des semaines de travail à des équipes entières de développeurs.</p>
+
+      <div class="callout callout-cas fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+          Histoire vraie : le pari de Sam Altman
+        </div>
+        <p>Début 2024, Sam Altman (CEO d'OpenAI) déclarait en interview qu'il avait un pari en cours avec d'autres dirigeants de la tech : deviner l'année où apparaîtrait la première entreprise valorisée à un milliard de dollars, fondée par une seule personne. À l'époque, l'idée paraissait absurde — comment construire une licorne sans équipe, sans bureau, sans dizaines de développeurs ?</p>
+        <p>En avril 2026, le New York Times publie un article sur Matthew, 41 ans, basé à Los Angeles, qui a grandi dans un mobile home. Avec seulement 20 000 $ de capital de départ et deux mois de travail en s'appuyant sur Claude et d'autres outils IA, il a écrit le code, créé le site, généré les visuels et mis en place le service client de Medvy, une plateforme de télémédecine. Tout seul. Résultat : 401 millions de dollars de chiffre d'affaires en 2025, et une trajectoire vers 1,8 milliard en 2026 — avec seulement deux employés, lui-même et son petit frère.</p>
+        <p>Sam Altman a personnellement écrit au New York Times pour dire qu'il avait gagné son pari.</p>
+      </div>
+
+      <p>Le but de cette histoire n'est pas de vous convaincre de viser le milliard. C'est d'illustrer, de façon presque brutale, l'ampleur du moment que nous traversons : une barrière qui paraissait infranchissable il y a 24 mois est devenue franchissable par n'importe qui. Et cette barrière, c'est votre opportunité.</p>
+
+      <h2>Pourquoi cette compétence change vraiment la donne</h2>
+      <p>Il faut être honnête sur le contexte : McKinsey estime que l'IA et l'automatisation pourraient remplacer jusqu'à 50% des activités professionnelles actuelles d'ici 2030. Le Forum économique mondial annonce que 41% des entreprises prévoient de réduire leurs effectifs à cause de l'IA. Dit comme ça, ça peut faire peur.</p>
+
+      <p>Mais ces mêmes rapports révèlent une opportunité considérable pour qui sait la saisir : 50% des employeurs prévoient aussi de réorienter leur activité autour de l'IA, et 66% prévoient de recruter spécifiquement des profils maîtrisant l'IA et l'automatisation — des outils comme Claude Code.</p>
+
+      <div class="grid-2 fade-in">
+        <div class="card">
+          <div class="card-icon" style="background:var(--ember-dim); color:var(--ember);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <h4>Le risque réel</h4>
+          <p>Jusqu'à 50% des tâches professionnelles automatisables d'ici 2030 (McKinsey). 41% des entreprises prévoient de réduire leurs effectifs (WEF).</p>
+        </div>
+        <div class="card">
+          <div class="card-icon" style="background:var(--moss-dim); color:var(--moss);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <h4>L'opportunité réelle</h4>
+          <p>66% des employeurs veulent recruter des profils maîtrisant l'IA et l'automatisation. 50% veulent réorienter leur business autour de l'IA.</p>
+        </div>
+      </div>
+
+      <p>La différence entre les deux côtés de cette statistique ? Savoir identifier les bonnes opportunités d'automatisation — et surtout, savoir les mettre en place soi-même. Quelqu'un qui sait faire ça peut littéralement multiplier sa productivité par 5 à 10 par rapport à quelqu'un qui ne le sait pas.</p>
+
+      <div class="callout callout-retenir fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          À retenir
+        </div>
+        <p>Monter en compétence sur l'IA — et particulièrement sur Claude Code — pour être du bon côté de cette transition est beaucoup plus simple que ce qu'on imagine. C'est littéralement aussi simple que de suivre cette formation jusqu'au bout et d'appliquer les cas pratiques pour construire sa base de compétences.</p>
+      </div>
+
+      <h2>Pour qui est cette formation</h2>
+      <p>Que vous soyez étudiant et que vous vouliez vous démarquer sur un marché du travail ultra-compétitif, salarié et que vous vouliez devenir indispensable dans votre entreprise, ou entrepreneur cherchant à faire grossir votre activité avec les outils les plus puissants du moment — cette formation est construite pour vous.</p>
+
+      <div class="kicker-list fade-in">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Aucun bagage technique n'est nécessaire pour comprendre ce qui suit.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> La théorie sert uniquement à préparer la pratique — vous allez mettre les mains dans le code dès que possible.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Chaque chapitre se termine par un quiz pour vérifier que les bases sont solides avant d'avancer.</li>
+      </div>
+
+      <div class="callout callout-piege fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Le piège classique
+        </div>
+        <p>Regarder une formation théorique en entier sans jamais ouvrir son ordinateur en parallèle. On retient très peu de choses de cette façon. Ouvrez votre ordinateur dès le chapitre 6 (le premier cas pratique) et pratiquez en même temps que vous avancez.</p>
+      </div>
+
+      <h3>Mini carte mentale du chapitre</h3>
+      <div class="mindmap-wrap fade-in">
+        <svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="350" cy="130" r="58" fill="var(--signal-dim)" stroke="#7C5CFF" stroke-width="1.5"/>
+          <text x="350" y="126" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="800">Barrière de la</text>
+          <text x="350" y="142" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="800">création numérique</text>
+
+          <line x1="350" y1="72" x2="180" y2="35" stroke="var(--border)" stroke-width="1.5"/>
+          <circle cx="150" cy="30" r="42" fill="var(--bg-card)" stroke="var(--border)"/>
+          <text x="150" y="26" text-anchor="middle" fill="var(--text-dim)" font-size="11">Historique :</text>
+          <text x="150" y="40" text-anchor="middle" fill="var(--text-dim)" font-size="11">écriture, imprimerie,</text>
+          <text x="150" y="54" text-anchor="middle" fill="var(--text-dim)" font-size="11">internet</text>
+
+          <line x1="350" y1="72" x2="540" y2="35" stroke="var(--border)" stroke-width="1.5"/>
+          <circle cx="555" cy="30" r="42" fill="var(--bg-card)" stroke="var(--border)"/>
+          <text x="555" y="22" text-anchor="middle" fill="var(--text-dim)" font-size="11">Risque réel :</text>
+          <text x="555" y="36" text-anchor="middle" fill="var(--text-dim)" font-size="11">50% des tâches</text>
+          <text x="555" y="50" text-anchor="middle" fill="var(--text-dim)" font-size="11">automatisables</text>
+
+          <line x1="350" y1="188" x2="180" y2="225" stroke="var(--border)" stroke-width="1.5"/>
+          <circle cx="150" cy="230" r="42" fill="var(--bg-card)" stroke="var(--border)"/>
+          <text x="150" y="222" text-anchor="middle" fill="var(--text-dim)" font-size="11">Opportunité :</text>
+          <text x="150" y="236" text-anchor="middle" fill="var(--text-dim)" font-size="11">66% recrutent</text>
+          <text x="150" y="250" text-anchor="middle" fill="var(--text-dim)" font-size="11">profils IA</text>
+
+          <line x1="350" y1="188" x2="540" y2="225" stroke="var(--border)" stroke-width="1.5"/>
+          <circle cx="555" cy="230" r="42" fill="var(--bg-card)" stroke="var(--border)"/>
+          <text x="555" y="222" text-anchor="middle" fill="var(--text-dim)" font-size="11">Exemple :</text>
+          <text x="555" y="236" text-anchor="middle" fill="var(--text-dim)" font-size="11">Matthew /</text>
+          <text x="555" y="250" text-anchor="middle" fill="var(--text-dim)" font-size="11">Medvy</text>
+        </svg>
+      </div>
+
+      <h3>FAQ</h3>
+      <div class="accordion fade-in">
+        <div class="accordion-item">
+          <div class="accordion-head">Faut-il vraiment ne rien savoir en code pour suivre cette formation ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="accordion-body"><div class="accordion-body-inner"><p>Oui. Toute la formation est construite pour des débutants complets. Les rares termes techniques inévitables (serveur, base de données...) sont expliqués dans le chapitre 2 avec des analogies simples avant d'être utilisés.</p></div></div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-head">Est-ce que je dois payer pour suivre cette formation jusqu'au bout ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="accordion-body"><div class="accordion-body-inner"><p>Le contenu pédagogique est gratuit. Pour pratiquer réellement (chapitre 6 et suivants), il vous faudra un abonnement Claude Pro (environ 20$/mois) — détaillé au chapitre 4.</p></div></div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-head">Et si l'IA remplace mon métier malgré tout ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="accordion-body"><div class="accordion-body-inner"><p>L'IA ne remplace pas les métiers — elle remplace les personnes qui refusent de l'utiliser, au profit de celles qui la maîtrisent dans ce même métier. C'est exactement le sujet de cette formation.</p></div></div>
+        </div>
+      </div>
+
+      <div class="exercise-box fade-in">
+        <div class="exercise-label">Exercice rapide</div>
+        <p><strong>Avant de continuer :</strong> écrivez en une phrase pourquoi vous suivez cette formation (étudiant en quête de différenciation, salarié visant l'indispensabilité, entrepreneur en croissance, reconversion...). Vous réutiliserez cette réponse au chapitre 6 pour configurer votre assistant personnel.</p>
+        <button class="solution-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg><span class="solution-toggle-text">Voir un exemple de réponse</span></button>
+        <div class="solution-body">
+          <div class="solution-body-inner">
+            <p>« Je suis salarié dans le marketing, je veux apprendre à automatiser mes tâches répétitives pour gagner du temps et devenir la personne de référence sur l'IA dans mon équipe. » — Ce type de réponse, précis sur le contexte et l'objectif, est exactement ce qui rendra votre futur assistant personnel pertinent dès son installation.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3>Quiz du chapitre</h3>
+      <div class="quiz-multi" data-chapter-id="01">
+        <div class="quiz-progress"></div>
+
+        <div class="quiz-step" data-index="0">
+          <div class="quiz-q">Qu'ont en commun l'écriture, l'imprimerie et internet selon ce chapitre ?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-correct="false" data-explain="Ce n'est pas leur seul point commun mis en avant ici.">Elles ont toutes été inventées en Europe</div>
+            <div class="quiz-opt" data-correct="true">Chacune a fait tomber une barrière séparant ceux qui pouvaient faire quelque chose de ceux qui ne le pouvaient pas</div>
+            <div class="quiz-opt" data-correct="false" data-explain="Ce n'est pas le sujet de cette comparaison.">Elles ont toutes nécessité un gouvernement pour exister</div>
+          </div>
+          <div class="quiz-feedback"></div>
+          <div class="quiz-nav"><button class="btn btn-primary quiz-next-btn" style="display:none;">Suivant<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+
+        <div class="quiz-step" data-index="1" style="display:none;">
+          <div class="quiz-q">D'après le Forum économique mondial, quel pourcentage d'employeurs prévoit de recruter des profils maîtrisant l'IA et l'automatisation ?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-correct="false" data-explain="Ce chiffre correspond à la part d'entreprises qui prévoient de réduire leurs effectifs.">41%</div>
+            <div class="quiz-opt" data-correct="false" data-explain="Ce chiffre correspond à la part d'employeurs qui veulent réorienter leur business autour de l'IA.">50%</div>
+            <div class="quiz-opt" data-correct="true">66%</div>
+          </div>
+          <div class="quiz-feedback"></div>
+          <div class="quiz-nav"><button class="btn btn-primary quiz-next-btn" style="display:none;">Suivant<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+
+        <div class="quiz-step" data-index="2" style="display:none;">
+          <div class="quiz-q">Dans l'histoire de Matthew (Medvy), qu'est-ce qui a permis à une seule personne de créer une entreprise à neuf chiffres ?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-correct="false" data-explain="Il n'a au contraire démarré qu'avec 20 000$ de capital.">Un investissement initial de plusieurs millions de dollars</div>
+            <div class="quiz-opt" data-correct="false" data-explain="Il n'avait qu'un seul employé en plus de lui : son frère.">Une équipe de 50 développeurs recrutés rapidement</div>
+            <div class="quiz-opt" data-correct="true">L'utilisation de Claude et d'autres outils IA pour coder, designer et gérer le service client seul</div>
+          </div>
+          <div class="quiz-feedback"></div>
+          <div class="quiz-nav"><button class="btn btn-primary quiz-next-btn" style="display:none;">Terminer<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+
+        <div class="quiz-result" style="display:none;">
+          <div class="score">0/3</div>
+          <p class="score-msg" style="color:var(--text-dim);"></p>
+        </div>
+      </div>
+
+      <div class="related-box">
+        <div class="related-title">Concepts liés</div>
+        <div class="related-links">
+          <a class="related-link" href="03-ecosysteme-claude.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> L'écosystème Claude</a>
+          <a class="related-link" href="16-opportunites-business.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> Transformer en opportunité</a>
+        </div>
+      </div>
+
+      <div style="margin-top:40px;">
+        <button class="btn btn-primary" id="mark-done-btn">Marquer ce chapitre comme terminé</button>
+      </div>
+
+      <div class="chapter-pager">
+        <a class="pager-link prev" href="../index.html">
+          <div class="pager-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Précédent</div>
+          <div class="pager-title">Accueil</div>
+        </a>
+        <a class="pager-link next" href="02-fondations.html">
+          <div class="pager-eyebrow">Suivant <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="pager-title">Code, programme, appli, site, serveur</div>
+        </a>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="../script.js"></script>
+</body>
+</html>

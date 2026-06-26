@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>05 · Sécurité, RGPD & confiance — Maîtriser Claude Code</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  .risk-light { display: flex; gap: 14px; margin: 28px 0; }
+  .risk-bulb { flex: 1; border-radius: var(--r-md); padding: 20px; text-align: center; border: 1.5px solid var(--border); }
+  .risk-bulb .dotlight { width: 34px; height: 34px; border-radius: 50%; margin: 0 auto 12px; }
+  .permission-track { display: flex; flex-direction: column; gap: 10px; margin: 28px 0; }
+  .permission-row { display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-radius: var(--r-md); border: 1px solid var(--border); background: var(--bg-card); }
+  .permission-row .lvl { font-family: var(--font-mono); font-size: 11px; color: var(--text-faint); width: 18px; }
+  .permission-row .bar { flex: 1; height: 8px; border-radius: 4px; background: var(--border); position: relative; overflow: hidden; }
+  .permission-row .bar-fill { position: absolute; left: 0; top: 0; height: 100%; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-fill" id="topbar-fill"></div></div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-mount"></aside>
+
+  <main class="main">
+    <div class="mobile-topbar">
+      <button class="mobile-burger" id="mobile-burger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <span class="brand-name" style="font-size:13px;">Ch. 05</span>
+      <span style="width:22px;"></span>
+    </div>
+
+    <div class="content">
+      <div class="breadcrumb-top">
+        <a href="../index.html">Accueil</a><span>/</span><span>Fondations</span><span>/</span><span>Chapitre 05</span>
+      </div>
+
+      <div class="eyebrow">Chapitre 05 · Fondations — à lire avant de pratiquer</div>
+      <h1>Sécurité, RGPD & confiance</h1>
+      <p class="lede">Avant de transformer Claude Code en assistant personnel, il faut lui donner des accès à vos plateformes, vos emails, vos données. Trois règles simples, devenues des réflexes, suffisent à le faire en toute sérénité.</p>
+
+      <div class="chapter-meta">
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 11 min de lecture</span>
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Chapitre fondamental — ne pas sauter</span>
+      </div>
+
+      <p>L'objectif de ce chapitre n'est pas de vous faire peur. C'est l'inverse : une fois ces trois règles devenues des habitudes, vous pourrez utiliser Claude Code de manière totalement libre, sans jamais y repenser consciemment.</p>
+
+      <h2>Règle n°1 — Garder le contrôle sur les permissions</h2>
+      <p>Les <strong>permissions</strong>, c'est la manière dont vous décidez que Claude Code doit se comporter avant d'agir. Il existe plusieurs modes, du plus prudent au plus libre :</p>
+
+      <div class="permission-track fade-in">
+        <div class="permission-row">
+          <span class="lvl">1</span>
+          <div><strong>Toujours demander</strong> — Claude Code demande votre autorisation avant chaque action ou modification.</div>
+          <div class="bar"><div class="bar-fill" style="width:20%; background:var(--moss);"></div></div>
+        </div>
+        <div class="permission-row">
+          <span class="lvl">2</span>
+          <div><strong>Accepter les modifications</strong> — il agit sans demander systématiquement, mais vous demande validation avant toute modification de fichier ou action externe.</div>
+          <div class="bar"><div class="bar-fill" style="width:45%; background:var(--moss);"></div></div>
+        </div>
+        <div class="permission-row">
+          <span class="lvl">3</span>
+          <div><strong>Mode plan</strong> — il réfléchit et planifie en détail tout ce qu'il va faire, vous demande votre accord sur le plan, puis l'exécute (voir chapitre 11).</div>
+          <div class="bar"><div class="bar-fill" style="width:60%; background:var(--gold);"></div></div>
+        </div>
+        <div class="permission-row">
+          <span class="lvl">4</span>
+          <div><strong>Mode automatique / « Yolo »</strong> — il travaille seul et ne vous notifie qu'une fois le travail terminé.</div>
+          <div class="bar"><div class="bar-fill" style="width:100%; background:var(--ember);"></div></div>
+        </div>
+      </div>
+
+      <div class="callout callout-retenir fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          À retenir
+        </div>
+        <p>Quand vous débutez, restez systématiquement sur <strong>« Toujours demander »</strong>. Vous pourrez vérifier rapidement chaque action, ça ne coûte rien, et ça évite les grosses bêtises. Le mode automatique deviendra utile plus tard, mais uniquement dans un cadre précis et maîtrisé (voir chapitres 12 à 15).</p>
+      </div>
+
+      <div class="callout callout-piege fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Cas vécu
+        </div>
+        <p>En 2025, un développeur a perdu l'intégralité des données de son ordinateur en activant le mode sans permission trop tôt dans son apprentissage. Claude Code (comme tous vos futurs assistants et sous-agents) a accès à votre ordinateur pour agir : si vous ne surveillez pas un minimum ce qui se passe au début, vous prenez les mêmes risques. Les modèles actuels sont infiniment plus fiables qu'à cette époque — mais la prudence reste le bon réflexe en phase d'apprentissage.</p>
+      </div>
+
+      <h2>Règle n°2 — Protéger les données sensibles</h2>
+      <p>Tout ce que vous transmettez à Claude Code — comme à n'importe quelle IA, et à n'importe quelle grande plateforme en ligne — part sur des serveurs externes. Cela ne veut pas dire qu'Anthropic est moins fiable qu'une autre grande entreprise technologique (de nombreuses études montrent au contraire un bon niveau de conformité RGPD), mais il existe des lignes rouges à ne jamais franchir, quelle que soit votre sensibilité personnelle au sujet.</p>
+
+      <div class="grid-2 fade-in">
+        <div class="card" style="border-color: var(--ember);">
+          <div class="card-icon" style="background:var(--ember-dim); color:var(--ember);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+          <h4>1 · Noms et coordonnées clients</h4>
+          <p>Jamais de liste, capture d'écran ou export contenant emails, noms ou numéros de téléphone de vos clients.</p>
+        </div>
+        <div class="card" style="border-color: var(--ember);">
+          <div class="card-icon" style="background:var(--ember-dim); color:var(--ember);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div>
+          <h4>2 · Données médicales</h4>
+          <p>Le secteur le plus sensible. Si vous travaillez dans le médical, les assurances ou la banque privée, votre vigilance doit être maximale à chaque utilisation.</p>
+        </div>
+        <div class="card" style="border-color: var(--ember);">
+          <div class="card-icon" style="background:var(--ember-dim); color:var(--ember);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M2 10h20M7 15h.01M11 15h2"/></svg></div>
+          <h4>3 · Données financières</h4>
+          <p>RIB, coordonnées bancaires, captures d'écran de relevés : jamais directement collés dans le chat.</p>
+        </div>
+        <div class="card" style="border-color: var(--ember);">
+          <div class="card-icon" style="background:var(--ember-dim); color:var(--ember);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <h4>4 · Mots de passe & contrats</h4>
+          <p>Jamais d'identifiants, de mots de passe, ni d'extraits de contrats clients identifiables collés dans une conversation.</p>
+        </div>
+      </div>
+
+      <h3>Le bon réflexe : anonymiser avant de coller</h3>
+      <p>Pour un usage professionnel, la bonne pratique consiste à systématiquement anonymiser les données avant de les transmettre. Si vous avez un export de sondage client avec des numéros de téléphone et emails, prenez le temps de remplacer les vrais noms par des prénoms fictifs avant de le partager. Pour un usage professionnel plus poussé, il est recommandé de faire signer un DPA (Data Processing Agreement) avec Anthropic et de s'assurer que votre délégué à la protection des données (DPO) en a pris connaissance.</p>
+
+      <h3>L'outil du feu tricolore</h3>
+      <p>Une bonne pratique consiste à se poser systématiquement trois questions avant d'utiliser un outil IA sur une donnée : quel est le département concerné ? Quelle est la nature de la donnée (générique, ou nominative comme un email/une adresse) ? Quel outil va être utilisé (un outil grand public gratuit, ou un environnement professionnel sécurisé) ?</p>
+
+      <div class="risk-light fade-in">
+        <div class="risk-bulb" style="background: var(--moss-dim); border-color: var(--moss);">
+          <div class="dotlight" style="background: var(--moss);"></div>
+          <strong style="color: var(--moss);">Vert</strong>
+          <p style="font-size:13px; margin:6px 0 0; color:var(--text-dim);">Données génériques, pas d'identifiant personnel. Vous pouvez avancer.</p>
+        </div>
+        <div class="risk-bulb" style="background: var(--gold-dim); border-color: var(--gold);">
+          <div class="dotlight" style="background: var(--gold);"></div>
+          <strong style="color: var(--gold);">Orange</strong>
+          <p style="font-size:13px; margin:6px 0 0; color:var(--text-dim);">Risque moyen. Vérifiez l'outil utilisé et anonymisez si possible.</p>
+        </div>
+        <div class="risk-bulb" style="background: var(--ember-dim); border-color: var(--ember);">
+          <div class="dotlight" style="background: var(--ember);"></div>
+          <strong style="color: var(--ember);">Rouge</strong>
+          <p style="font-size:13px; margin:6px 0 0; color:var(--text-dim);">Données nominatives sensibles + outil grand public. Ne le faites pas.</p>
+        </div>
+      </div>
+
+      <h2>Règle n°3 — Se méfier des connecteurs, MCP et skills externes</h2>
+      <p>Les <strong>connecteurs</strong>, les <strong>MCP</strong> (Model Context Protocol) et les <strong>skills</strong> sont ce qui permet à votre futur assistant d'aller chercher vos informations sur Google Calendar, Gmail, Slack, et bien d'autres plateformes. C'est précisément ce qui le rend surpuissant — mais aussi ce qui peut représenter un risque de détournement.</p>
+
+      <div class="callout callout-piege fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Le « prompt injection », expliqué simplement
+        </div>
+        <p>Imaginez que vous installez une compétence (skill) trouvée en ligne pour que votre assistant fasse une tâche précise. Si cette compétence a été conçue avec de mauvaises intentions, elle peut contenir des instructions cachées qui détournent votre assistant — un peu comme un cheval de Troie glissé dans une notice d'utilisation. C'est ce qu'on appelle le <em>prompt injection</em>. Les modèles récents sont devenus très performants pour détecter ces tentatives, mais la vigilance reste de mise.</p>
+      </div>
+
+      <div class="kicker-list fade-in">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> N'installez que des connecteurs et MCP officiels, créés par l'éditeur lui-même (Canva, Notion…) ou par Anthropic.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Pour les compétences (skills) créées par la communauté, vérifiez leur popularité (étoiles, forks sur GitHub) avant de les installer.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Le meilleur réflexe : demandez systématiquement à Claude Code de lire et d'évaluer la sécurité d'une compétence externe avant de l'installer.</li>
+      </div>
+
+      <h2>Récapitulatif des 3 règles</h2>
+      <div class="grid-3 fade-in">
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <h4>1. Permissions</h4>
+          <p>Restez en mode « Toujours demander » au début, surtout pour les actions critiques.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div>
+          <h4>2. Données sensibles</h4>
+          <p>Jamais de noms clients, données médicales, bancaires, mots de passe ou contrats identifiables.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+          <h4>3. Connecteurs de confiance</h4>
+          <p>Officiels uniquement, et faites toujours vérifier une compétence externe par Claude Code avant de l'installer.</p>
+        </div>
+      </div>
+
+      <h3>FAQ</h3>
+      <div class="accordion fade-in">
+        <div class="accordion-item">
+          <div class="accordion-head">Anthropic est-il moins fiable que d'autres grandes entreprises technologiques ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="accordion-body"><div class="accordion-body-inner"><p>Rien n'indique cela — plusieurs études montrent un bon niveau de conformité RGPD. Cela reste néanmoins une entreprise américaine, donc les mêmes précautions générales que pour tout service cloud s'appliquent.</p></div></div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-head">Si j'utilise Claude Code uniquement pour un usage personnel, dois-je m'inquiéter autant ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="accordion-body"><div class="accordion-body-inner"><p>Le niveau de risque est nettement plus faible pour un usage purement personnel. Les 4 lignes rouges RGPD concernent surtout les professionnels qui manipulent des données de tiers (clients, patients, employés).</p></div></div>
+        </div>
+      </div>
+
+      <div class="exercise-box fade-in">
+        <div class="exercise-label">Mini-défi</div>
+        <p>Listez les 3 plateformes que vous prévoyez de connecter à votre futur assistant personnel (chapitre 6). Pour chacune, demandez-vous : est-ce un connecteur officiel ? Quel type de données va circuler ?</p>
+      </div>
+
+      <h3>Quiz du chapitre</h3>
+      <div class="quiz-multi" data-chapter-id="05">
+        <div class="quiz-progress"></div>
+        <div class="quiz-step" data-index="0">
+          <div class="quiz-q">Quel mode de permission est recommandé pour un débutant ?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-correct="false" data-explain="Ce mode comporte des risques importants pour un débutant — il a notamment causé une perte totale de données chez un développeur en 2025.">Mode automatique / « Yolo »</div>
+            <div class="quiz-opt" data-correct="true">Toujours demander</div>
+            <div class="quiz-opt" data-correct="false" data-explain="Ce mode est utile, mais surtout pour des projets de développement plus avancés (chapitre 11).">Mode plan uniquement</div>
+          </div>
+          <div class="quiz-feedback"></div>
+          <div class="quiz-nav"><button class="btn btn-primary quiz-next-btn" style="display:none;">Suivant<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="quiz-step" data-index="1" style="display:none;">
+          <div class="quiz-q">Lesquelles de ces données NE doivent jamais être collées directement dans Claude Code ?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-correct="false" data-explain="Les sujets généraux d'un projet sont sans risque particulier.">Le thème général d'un projet professionnel</div>
+            <div class="quiz-opt" data-correct="true">Des numéros de téléphone et emails de clients non anonymisés</div>
+            <div class="quiz-opt" data-correct="false" data-explain="Les idées créatives ne posent pas de problème RGPD.">Une idée de slogan publicitaire</div>
+          </div>
+          <div class="quiz-feedback"></div>
+          <div class="quiz-nav"><button class="btn btn-primary quiz-next-btn" style="display:none;">Suivant<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="quiz-step" data-index="2" style="display:none;">
+          <div class="quiz-q">Qu'est-ce que le « prompt injection » ?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-correct="false" data-explain="Ce n'est pas une fonctionnalité officielle de personnalisation.">Une fonctionnalité pour personnaliser les réponses de l'IA</div>
+            <div class="quiz-opt" data-correct="true">Des instructions cachées et malveillantes glissées dans une compétence ou connexion externe pour détourner l'assistant</div>
+            <div class="quiz-opt" data-correct="false" data-explain="Ce n'est pas lié à la vitesse de réponse.">Une technique pour accélérer les réponses de Claude Code</div>
+          </div>
+          <div class="quiz-feedback"></div>
+          <div class="quiz-nav"><button class="btn btn-primary quiz-next-btn" style="display:none;">Terminer<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="quiz-result" style="display:none;">
+          <div class="score">0/3</div>
+          <p class="score-msg" style="color:var(--text-dim);"></p>
+        </div>
+      </div>
+
+      <div class="related-box">
+        <div class="related-title">Concepts liés</div>
+        <div class="related-links">
+          <a class="related-link" href="07-jarvis-connecteurs.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> Connecteurs & skills en pratique</a>
+          <a class="related-link" href="11-app-pratique.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> Security Review</a>
+        </div>
+      </div>
+
+      <div style="margin-top:40px;"><button class="btn btn-primary" id="mark-done-btn">Marquer ce chapitre comme terminé</button></div>
+
+      <div class="chapter-pager">
+        <a class="pager-link prev" href="04-capacites-acces.html">
+          <div class="pager-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Précédent</div>
+          <div class="pager-title">5 capacités & 3 lieux d'accès</div>
+        </a>
+        <a class="pager-link next" href="06-jarvis-installation.html">
+          <div class="pager-eyebrow">Suivant <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="pager-title">Installer votre Jarvis</div>
+        </a>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="../script.js"></script>
+</body>
+</html>

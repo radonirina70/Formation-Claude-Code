@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11 · Développer son MVP de A à Z — Maîtriser Claude Code</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-fill" id="topbar-fill"></div></div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-mount"></aside>
+
+  <main class="main">
+    <div class="mobile-topbar">
+      <button class="mobile-burger" id="mobile-burger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <span class="brand-name" style="font-size:13px;">Ch. 11</span>
+      <span style="width:22px;"></span>
+    </div>
+
+    <div class="content">
+      <div class="breadcrumb-top">
+        <a href="../index.html">Accueil</a><span>/</span><span>Application</span><span>/</span><span>Chapitre 11</span>
+      </div>
+
+      <div class="eyebrow">Chapitre 11 · Cas pratique 3 (suite)</div>
+      <h1>Développer son MVP de A à Z</h1>
+      <p class="lede">Le Mode Plan, une base de données réelle avec Supabase, un audit de sécurité automatique, et un déploiement sur Vercel. On termine la marketplace commencée au chapitre 9 en la transformant en véritable plateforme transactionnelle.</p>
+
+      <div class="chapter-meta">
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 15 min de lecture · 1-2h de pratique</span>
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Prérequis : chapitre 10</span>
+      </div>
+
+      <h2>Le Mode Plan : pourquoi il change tout pour une application</h2>
+      <p>Pour un site web simple, on peut se permettre de discuter avec Claude Code et de juger le résultat au fur et à mesure — l'enjeu reste limité (texte, design, images). Pour une application, c'est différent : il y a une vraie logique, plusieurs plateformes à intégrer, et le risque de mal interpréter une demande rapide est bien plus élevé.</p>
+
+      <p>Le <strong>Mode Plan</strong> force Claude Code à explorer le projet et présenter un plan complet avant de modifier la moindre ligne de code. Il va définir le modèle de données, l'authentification, le squelette de l'interface, les routes — et c'est seulement après votre validation qu'il exécute.</p>
+
+      <div class="callout callout-retenir fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          À retenir
+        </div>
+        <p>« Réfléchissez avant de construire, et ne construisez pas pour ensuite corriger. » C'est exactement la philosophie du Mode Plan : sans lui, on multiplie les allers-retours aléatoires, on gaspille du temps et des ressources, et on risque de casser quelque chose qui fonctionnait déjà.</p>
+      </div>
+
+      <h2>Le rôle de Claude Code dans ce cas pratique</h2>
+      <p>Pour ce projet, Claude Code va jouer un double rôle : <strong>chef de projet</strong> (il pose les bonnes questions, structure les choix) et <strong>développeur full-stack</strong> (front-end et back-end). Le design, lui, repassera par Claude Design — comme pour le site web.</p>
+
+      <div class="callout callout-cas fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+          Cas pratique : la marketplace transactionnelle
+        </div>
+        <p>En activant le Mode Plan et en expliquant l'objectif (transformer la landing page du chapitre 9 en vraie plateforme), Claude Code pose des questions précises : Quel niveau d'ambition pour la V1 (vitrine, light, ou marketplace complète) ? Le matching entre experts et entreprises doit-il être automatique, manuel, ou hybride ? Y a-t-il un système de paiement intégré dès cette version ?</p>
+        <p>Pour une V1 raisonnable, les réponses typiques sont : périmètre minimal (authentification, profils, soumission de brief, suggestions automatiques avec validation manuelle), pas de paiement intégré pour l'instant. Claude Code propose alors une architecture technique complète, avec la base de données envisagée — avant qu'aucune ligne de code ne soit écrite.</p>
+      </div>
+
+      <h2>La base de données : pourquoi Supabase</h2>
+      <p>Pour stocker les comptes, les profils, les briefs soumis — bref, la mémoire de l'application — un tableau Excel ou Google Sheet devient vite limitant au-delà de quelques centaines de lignes. <strong>Supabase</strong> est une plateforme de base de données pensée pour s'intégrer facilement avec des outils comme Claude Code.</p>
+
+      <div class="grid-2 fade-in">
+        <div class="card">
+          <div class="card-icon" style="background:var(--ember-dim); color:var(--ember);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+          <h4>Google Sheet / Excel</h4>
+          <p>Devient lent et limité au-delà de quelques centaines de lignes. Pas conçu pour des comptes utilisateurs ni une logique d'authentification.</p>
+        </div>
+        <div class="card" style="border-color: var(--moss);">
+          <div class="card-icon" style="background:var(--moss-dim); color:var(--moss);"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+          <h4>Supabase</h4>
+          <p>Conçu pour les applications : authentification intégrée, tables structurées, connexion simple via clé API. Recommandé pour la quasi-totalité des MVP créés avec Claude Code.</p>
+        </div>
+      </div>
+
+      <p>Concrètement : on crée un compte Supabase (connexion via GitHub recommandée), on génère un jeton d'accès dans les préférences du compte, on le colle dans le fichier <code>.env</code> (jamais ailleurs — rappel du chapitre 08), et Claude Code peut alors créer lui-même les tables, structurer la base de données, et insérer des exemples de données pour tester l'application.</p>
+
+      <div class="callout callout-succes fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Ce que Claude Code fait pour vous sur Supabase
+        </div>
+        <p>Une fois la clé d'accès donnée, Claude Code peut créer le projet, structurer les tables (profils, briefs, entreprises, domaines d'expertise…), et même peupler la base avec des exemples réalistes — sans qu'aucune action manuelle ne soit nécessaire dans l'interface Supabase elle-même.</p>
+      </div>
+
+      <h2>Le déploiement : Vercel</h2>
+      <p>Pour des sites simples, Netlify convient parfaitement (chapitre 8-9). Pour des applications plus avancées — notamment celles qui intègrent de l'IA — <strong>Vercel</strong> est généralement recommandé. Le principe est identique : créer un compte (connexion GitHub), générer une clé d'accès, la coller dans <code>.env</code>, et demander à Claude Code de déployer.</p>
+
+      <h2>L'étape indispensable avant la mise en ligne : Security Review</h2>
+      <p>Avant qu'une application avec de vrais comptes utilisateurs ne soit accessible publiquement, une étape de vérification de sécurité est indispensable. La commande <strong>Security Review</strong> demande à Claude Code d'auditer son propre code et de détecter les failles courantes (vulnérabilités d'authentification, mauvaise gestion des données, etc.).</p>
+
+      <div class="callout callout-piege fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Pourquoi cette étape n'est pas optionnelle
+        </div>
+        <p>Dès qu'une application stocke des données d'utilisateurs réels — même un simple email — vous devenez responsable de leur sécurité. Une application vulnérable peut entraîner des fuites de données et des conséquences juridiques. Beaucoup d'utilisateurs réemploient les mêmes mots de passe sur plusieurs plateformes : une faille chez vous peut donc avoir des répercussions ailleurs pour eux.</p>
+      </div>
+
+      <p>Une fois la review terminée, Claude Code corrige lui-même les problèmes détectés avant de procéder au déploiement réel.</p>
+
+      <h2>Récapitulatif du cas pratique complet</h2>
+      <div class="grid-4 fade-in" style="grid-template-columns: repeat(5, 1fr);">
+        <div class="card" style="padding:16px;"><h4 style="font-size:13px;">1. Mode Plan</h4><p style="font-size:12.5px;">Brief + architecture validée</p></div>
+        <div class="card" style="padding:16px;"><h4 style="font-size:13px;">2. Claude Design</h4><p style="font-size:12.5px;">Maquette des écrans clés</p></div>
+        <div class="card" style="padding:16px;"><h4 style="font-size:13px;">3. Développement</h4><p style="font-size:12.5px;">Front + back par Claude Code</p></div>
+        <div class="card" style="padding:16px;"><h4 style="font-size:13px;">4. Supabase</h4><p style="font-size:12.5px;">Base de données réelle</p></div>
+        <div class="card" style="padding:16px; border-color:var(--moss);"><h4 style="font-size:13px;">5. Security Review<br>+ Vercel</h4><p style="font-size:12.5px;">Audit puis mise en ligne</p></div>
+      </div>
+
+      <h2>Quand consulter un vrai développeur</h2>
+      <p>Cette formation vous rend autonome sur énormément de projets — mais pas sur tous. Voici un repère simple.</p>
+
+      <table class="compare-table fade-in">
+        <tr><th>Vous pouvez avancer en autonomie si…</th><th>Faites appel à un développeur si…</th></tr>
+        <tr><td>Outil interne, usage personnel</td><td>Données utilisateurs réelles en production</td></tr>
+        <tr><td>MVP testé sur quelques utilisateurs</td><td>Paiements en ligne intégrés</td></tr>
+        <tr><td>2-4 utilisateurs maximum</td><td>Secteur santé, finance, juridique sensible</td></tr>
+        <tr><td>Données peu sensibles</td><td>Conformité RGPD stricte requise</td></tr>
+        <tr><td>Projet personnel ou expérimental</td><td>Volume d'utilisateurs important et croissant</td></tr>
+      </table>
+
+      <div class="callout callout-retenir fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          À retenir
+        </div>
+        <p>Vous avez déjà économisé des dizaines de milliers d'euros en développant votre MVP seul. Ne cherchez pas à économiser les derniers centaines d'euros d'une review par un vrai développeur dès que des données réelles ou des paiements entrent en jeu — c'est l'assurance qui sécurise tout ce que vous avez construit.</p>
+      </div>
+
+      <h3>FAQ</h3>
+      <div class="accordion fade-in">
+        <div class="accordion-item">
+          <div class="accordion-head">Le Mode Plan est-il utile uniquement pour les applications, ou aussi pour les sites web ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="accordion-body"><div class="accordion-body-inner"><p>Il est surtout indispensable pour les applications, où la complexité (logique, base de données, multiples plateformes) rend les erreurs coûteuses. Pour un site web simple, on peut souvent s'en passer — mais rien n'empêche de l'utiliser si le projet devient ambitieux.</p></div></div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-head">Que se passe-t-il si la Security Review détecte plusieurs failles ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="accordion-body"><div class="accordion-body-inner"><p>Claude Code les corrige lui-même, une par une, avant de procéder au déploiement. C'est précisément l'intérêt de cette étape : elle protège même les profils non techniques d'erreurs qu'ils n'auraient pas su identifier seuls.</p></div></div>
+        </div>
+      </div>
+
+      <div class="exercise-box fade-in">
+        <div class="exercise-label">Mini-défi</div>
+        <p>Listez les 3 questions que Claude Code devrait vous poser en Mode Plan si vous lui demandiez de créer une application de prise de rendez-vous pour un cabinet professionnel (médical, juridique, ou autre).</p>
+        <button class="solution-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg><span class="solution-toggle-text">Voir des exemples de questions pertinentes</span></button>
+        <div class="solution-body"><div class="solution-body-inner"><p>Combien de praticiens doivent avoir un agenda séparé ? Les patients/clients doivent-ils créer un compte ou réserver sans compte ? Faut-il des rappels automatiques (email/SMS) dès la V1, ou est-ce une fonctionnalité à ajouter plus tard ? Ces questions structurent directement l'architecture (authentification ou non, connecteurs nécessaires, complexité de la base de données).</p></div></div>
+      </div>
+
+      <h3>Quiz du chapitre</h3>
+      <div class="quiz-multi" data-chapter-id="11">
+        <div class="quiz-progress"></div>
+        <div class="quiz-step" data-index="0">
+          <div class="quiz-q">Que fait Claude Code en Mode Plan avant de coder ?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-correct="true">Il explore le projet et présente un plan complet à valider avant toute modification</div>
+            <div class="quiz-opt" data-correct="false" data-explain="C'est le contraire du principe du Mode Plan.">Il code immédiatement, sans poser de questions</div>
+            <div class="quiz-opt" data-correct="false" data-explain="Le déploiement intervient en toute fin de processus, après le développement.">Il déploie directement l'application sans la développer</div>
+          </div>
+          <div class="quiz-feedback"></div>
+          <div class="quiz-nav"><button class="btn btn-primary quiz-next-btn" style="display:none;">Suivant<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="quiz-step" data-index="1" style="display:none;">
+          <div class="quiz-q">Quelle étape doit impérativement précéder la mise en ligne d'une application avec des comptes utilisateurs ?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-correct="false" data-explain="L'achat d'un nom de domaine n'a aucun rapport avec la sécurité de l'application elle-même.">L'achat d'un nom de domaine personnalisé</div>
+            <div class="quiz-opt" data-correct="true">La Security Review</div>
+            <div class="quiz-opt" data-correct="false" data-explain="Le changement de couleur n'a pas d'impact sur la sécurité.">Le changement de la palette de couleurs</div>
+          </div>
+          <div class="quiz-feedback"></div>
+          <div class="quiz-nav"><button class="btn btn-primary quiz-next-btn" style="display:none;">Terminer<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="quiz-result" style="display:none;">
+          <div class="score">0/2</div>
+          <p class="score-msg" style="color:var(--text-dim);"></p>
+        </div>
+      </div>
+
+      <div class="related-box">
+        <div class="related-title">Concepts liés</div>
+        <div class="related-links">
+          <a class="related-link" href="05-securite-rgpd.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> Sécurité & RGPD</a>
+          <a class="related-link" href="12-automatisation-niveaux.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> Automatiser : niveaux 1 et 2</a>
+        </div>
+      </div>
+
+      <div style="margin-top:40px;"><button class="btn btn-primary" id="mark-done-btn">Marquer ce chapitre comme terminé</button></div>
+
+      <div class="chapter-pager">
+        <a class="pager-link prev" href="10-app-concepts.html">
+          <div class="pager-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Précédent</div>
+          <div class="pager-title">Application : concepts & MVP</div>
+        </a>
+        <a class="pager-link next" href="12-automatisation-niveaux.html">
+          <div class="pager-eyebrow">Suivant <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="pager-title">Automatiser : niveaux 1 et 2</div>
+        </a>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="../script.js"></script>
+</body>
+</html>

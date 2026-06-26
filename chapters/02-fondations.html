@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>02 · Code, programme, appli, site, serveur — Maîtriser Claude Code</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-fill" id="topbar-fill"></div></div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-mount"></aside>
+
+  <main class="main">
+    <div class="mobile-topbar">
+      <button class="mobile-burger" id="mobile-burger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <span class="brand-name" style="font-size:13px;">Ch. 02</span>
+      <span style="width:22px;"></span>
+    </div>
+
+    <div class="content">
+      <div class="breadcrumb-top">
+        <a href="../index.html">Accueil</a><span>/</span><span>Fondations</span><span>/</span><span>Chapitre 02</span>
+      </div>
+
+      <div class="eyebrow">Chapitre 02 · Fondations</div>
+      <h1>Code, programme, appli, site, serveur</h1>
+      <p class="lede">Cinq mots qu'on entend partout, qu'on utilisera tout au long de cette formation, et que peu de gens savent vraiment définir. Une fois compris, vous ne les oublierez plus jamais.</p>
+
+      <div class="chapter-meta">
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 8 min de lecture</span>
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Niveau : aucun prérequis</span>
+      </div>
+
+      <h2>L'analogie : votre ordinateur est un cuisinier</h2>
+      <p>Avant Claude Code, pour créer un site web, une application, un programme ou une simple automatisation, il n'existait qu'un seul chemin : passer par un développeur. Pourquoi ? Parce que les ordinateurs ne comprennent pas le français que vous et moi parlons. Ils ont besoin d'un langage très spécifique, qu'on appelle un <strong>langage de programmation</strong> — HTML, JavaScript, Python, et bien d'autres. Apprendre ces langages demande des années de formation, de la rigueur, et beaucoup de temps.</p>
+
+      <p>Pour rendre tout ça concret sans jargon, utilisons une métaphore qui parle à tout le monde : la cuisine.</p>
+
+      <div class="callout callout-analogie fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          L'analogie de la cuisine
+        </div>
+        <p>Imaginez que votre ordinateur est un cuisinier qui ne sait absolument rien faire seul. Il a besoin qu'on lui dise <em>exactement</em> quoi faire, avec une précision extrême. Vous ne pouvez pas lui dire « fais-moi une bonne pizza » — vous devez lui dire « prends 250 grammes de farine, ajoute 150 millilitres d'eau, mélange pendant 3 minutes »… et ainsi de suite.</p>
+      </div>
+
+      <div class="svg-figure fade-in">
+        <svg viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="40" width="200" height="200" rx="16" fill="var(--bg-card)" stroke="var(--border)"/>
+          <text x="120" y="30" text-anchor="middle" fill="var(--signal-soft)" font-size="12" font-family="monospace" font-weight="700">LE CODE</text>
+          <text x="120" y="75" text-anchor="middle" fill="var(--text-dim)" font-size="11">Instructions précises</text>
+          <rect x="40" y="95" width="160" height="10" rx="3" fill="var(--signal-dim)"/>
+          <rect x="40" y="112" width="120" height="10" rx="3" fill="var(--signal-dim)"/>
+          <rect x="40" y="129" width="145" height="10" rx="3" fill="var(--signal-dim)"/>
+          <rect x="40" y="146" width="100" height="10" rx="3" fill="var(--signal-dim)"/>
+          <rect x="40" y="163" width="135" height="10" rx="3" fill="var(--signal-dim)"/>
+          <text x="120" y="220" text-anchor="middle" fill="var(--text-faint)" font-size="10.5">« prends 250g de farine… »</text>
+
+          <path d="M230 140 L 280 140" stroke="var(--border)" stroke-width="2" marker-end="url(#arrow2)"/>
+          <defs>
+            <marker id="arrow2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--mist)"/></marker>
+          </defs>
+
+          <circle cx="350" cy="140" r="55" fill="var(--moss-dim)" stroke="var(--moss)" stroke-width="1.5"/>
+          <text x="350" y="135" text-anchor="middle" font-size="30">👨‍🍳</text>
+          <text x="350" y="172" text-anchor="middle" fill="var(--moss)" font-size="11" font-weight="700">L'ORDINATEUR</text>
+
+          <path d="M420 140 L 470 140" stroke="var(--border)" stroke-width="2" marker-end="url(#arrow2)"/>
+
+          <rect x="480" y="60" width="220" height="160" rx="16" fill="var(--bg-card)" stroke="var(--border)"/>
+          <text x="590" y="48" text-anchor="middle" fill="var(--gold)" font-size="12" font-family="monospace" font-weight="700">LE RÉSULTAT</text>
+          <text x="590" y="100" text-anchor="middle" font-size="34">🍕</text>
+          <text x="590" y="135" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">Un programme</text>
+          <text x="590" y="155" text-anchor="middle" fill="var(--text-faint)" font-size="11">(la recette complète,</text>
+          <text x="590" y="170" text-anchor="middle" fill="var(--text-faint)" font-size="11">exécutée)</text>
+        </svg>
+        <div class="svg-caption">Le code, ce sont les instructions. L'ordinateur les exécute à la lettre, sans jamais improviser.</div>
+      </div>
+
+      <h2>Les 6 définitions à connaître pour toute la formation</h2>
+      <p>Retournez chaque carte pour révéler la définition. Ce sont les seuls termes « techniques » dont vous aurez besoin dans cette formation — promis, ça s'arrête là pour le vocabulaire de base.</p>
+
+      <div class="flashcard-grid fade-in">
+        <div class="flashcard">
+          <div class="flashcard-inner">
+            <div class="flashcard-face flashcard-front"><div class="term">Le code</div><div class="hint">cliquer pour révéler</div></div>
+            <div class="flashcard-face flashcard-back">La liste d'instructions ultra précises données à l'ordinateur. C'est la « recette détaillée », rien de plus.</div>
+          </div>
+        </div>
+        <div class="flashcard">
+          <div class="flashcard-inner">
+            <div class="flashcard-face flashcard-front"><div class="term">Le programme</div><div class="hint">cliquer pour révéler</div></div>
+            <div class="flashcard-face flashcard-back">L'ensemble des instructions de code, mises bout à bout, qui font quelque chose d'utile. Une calculatrice, un jeu, un logiciel de comptabilité.</div>
+          </div>
+        </div>
+        <div class="flashcard">
+          <div class="flashcard-inner">
+            <div class="flashcard-face flashcard-front"><div class="term">L'application</div><div class="hint">cliquer pour révéler</div></div>
+            <div class="flashcard-back flashcard-face">Un programme avec lequel on interagit : des boutons, des menus, des écrans. Comme un restaurant complet — cuisine, salle, menu, serveur. WhatsApp, Instagram, votre appli bancaire.</div>
+          </div>
+        </div>
+        <div class="flashcard">
+          <div class="flashcard-inner">
+            <div class="flashcard-face flashcard-front"><div class="term">Le site web</div><div class="hint">cliquer pour révéler</div></div>
+            <div class="flashcard-face flashcard-back">L'équivalent d'un menu accessible depuis n'importe quel endroit du monde, à condition d'avoir internet et l'adresse du restaurant (google.com, par exemple).</div>
+          </div>
+        </div>
+        <div class="flashcard">
+          <div class="flashcard-inner">
+            <div class="flashcard-face flashcard-front"><div class="term">Le serveur</div><div class="hint">cliquer pour révéler</div></div>
+            <div class="flashcard-face flashcard-back">La grande cuisine industrielle qui fait tourner tout le reste. Quand vous voyez une photo sur Instagram, elle n'est pas dans votre téléphone : elle est stockée sur un serveur, quelque part dans le monde.</div>
+          </div>
+        </div>
+        <div class="flashcard">
+          <div class="flashcard-inner">
+            <div class="flashcard-face flashcard-front"><div class="term">La base de données</div><div class="hint">cliquer pour révéler</div></div>
+            <div class="flashcard-face flashcard-back">Le grand frigo de la cuisine. L'endroit où l'on range toutes les informations de façon organisée : vos messages, vos photos, votre historique de commande.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-retenir fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          À retenir
+        </div>
+        <p>Dans la grande majorité des cas, créer chacun de ces éléments — écrire le code, mettre en place les serveurs, gérer les bases de données — c'était exactement le métier de développeur. C'est précisément cette chaîne complète que Claude Code va prendre en charge à votre place.</p>
+      </div>
+
+      <h2>Le tournant : l'ordinateur comprend enfin le français</h2>
+      <p>Avec Claude Code, l'ordinateur comprend directement votre langage naturel. Vous n'avez plus besoin d'apprendre le HTML, le JavaScript ou le Python. Vous n'avez plus besoin d'écrire du code ultra précis vous-même. Vous parlez normalement à Claude Code, comme vous parleriez à un assistant — et c'est lui qui se charge d'écrire le code à votre place, de configurer les serveurs, de gérer les bases de données, et de s'assurer que tout fonctionne ensemble.</p>
+
+      <p>C'est comme si vous disposiez désormais d'un développeur senior, ultra compétent, ultra rapide, qui parle parfaitement votre langue et travaille pour vous 24 heures sur 24 — sans vous coûter un salaire de développeur senior. Pour un abonnement à partir d'environ 20€ par mois (détails au chapitre 4).</p>
+
+      <div class="svg-figure fade-in">
+        <svg viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="50" width="300" height="100" rx="14" fill="var(--bg-card)" stroke="var(--border)"/>
+          <text x="160" y="38" text-anchor="middle" fill="var(--text-faint)" font-size="12" font-family="monospace">AVANT</text>
+          <text x="160" y="90" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">Vous → Développeur</text>
+          <text x="160" y="112" text-anchor="middle" fill="var(--text-dim)" font-size="11.5">Des semaines, des milliers d'€</text>
+          <text x="160" y="130" text-anchor="middle" fill="var(--text-dim)" font-size="11.5">pour la moindre modification</text>
+
+          <path d="M320 100 L 390 100" stroke="var(--signal)" stroke-width="2.5" marker-end="url(#arrow3)"/>
+          <defs><marker id="arrow3" markerWidth="9" markerHeight="9" refX="4.5" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="var(--signal)"/></marker></defs>
+
+          <rect x="400" y="50" width="290" height="100" rx="14" fill="var(--signal-dim)" stroke="var(--signal)" stroke-width="1.5"/>
+          <text x="545" y="38" text-anchor="middle" fill="var(--signal-soft)" font-size="12" font-family="monospace" font-weight="700">AVEC CLAUDE CODE</text>
+          <text x="545" y="90" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">Vous → Claude Code</text>
+          <text x="545" y="112" text-anchor="middle" fill="var(--text-dim)" font-size="11.5">Quelques heures, ~20€/mois</text>
+          <text x="545" y="130" text-anchor="middle" fill="var(--text-dim)" font-size="11.5">en parlant simplement français</text>
+        </svg>
+      </div>
+
+      <div class="callout callout-piege fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Erreur classique
+        </div>
+        <p>Confondre « site web » et « application » dès le départ. Beaucoup de débutants utilisent les deux mots indifféremment. Retenez la nuance simple pour l'instant : un site, on le <em>consulte</em> ; une application, on <em>interagit</em> avec elle (compte, données, actions). Le chapitre 10 y reviendra en détail.</p>
+      </div>
+
+      <h3>FAQ</h3>
+      <div class="accordion fade-in">
+        <div class="accordion-item">
+          <div class="accordion-head">Dois-je mémoriser des langages comme HTML ou Python ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="accordion-body"><div class="accordion-body-inner"><p>Non. C'est précisément le principe de cette formation : Claude Code écrit ces langages à votre place. Vous n'avez besoin de connaître que les 6 définitions de cette page pour comprendre ce qui se passe « sous le capot ».</p></div></div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-head">Pourquoi un serveur est-il nécessaire si mon ordinateur peut déjà tout faire ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="accordion-body"><div class="accordion-body-inner"><p>Votre ordinateur peut faire tourner un site ou une appli « en local », mais seulement vous pouvez y accéder, et seulement quand il est allumé. Un serveur, lui, reste allumé 24h/24 et rend votre création accessible à n'importe qui dans le monde. C'est le sujet du chapitre 8.</p></div></div>
+        </div>
+      </div>
+
+      <div class="exercise-box fade-in">
+        <div class="exercise-label">Mini-défi</div>
+        <p>Reprenez une application que vous utilisez tous les jours (Instagram, votre banque, Spotify…) et identifiez mentalement : où est <em>le programme</em> ? Où est <em>la base de données</em> ? Qu'est-ce qui joue le rôle du <em>serveur</em> ?</p>
+        <button class="solution-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg><span class="solution-toggle-text">Voir un exemple avec Spotify</span></button>
+        <div class="solution-body">
+          <div class="solution-body-inner">
+            <p><strong>Le programme</strong> : l'application Spotify elle-même, avec sa logique de lecture, ses recommandations. <strong>La base de données</strong> : l'endroit où sont stockés vos playlists, votre historique d'écoute, vos préférences. <strong>Le serveur</strong> : les machines de Spotify qui tournent en continu pour vous envoyer la musique en streaming, peu importe où vous êtes dans le monde.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3>Quiz du chapitre</h3>
+      <div class="quiz-multi" data-chapter-id="02">
+        <div class="quiz-progress"></div>
+        <div class="quiz-step" data-index="0">
+          <div class="quiz-q">Dans l'analogie de la cuisine, à quoi correspond « le code » ?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-correct="false" data-explain="Le cuisinier représente plutôt l'ordinateur lui-même.">Au cuisinier</div>
+            <div class="quiz-opt" data-correct="true">À la liste d'instructions précises données au cuisinier</div>
+            <div class="quiz-opt" data-correct="false" data-explain="Le plat fini correspond plutôt au résultat, c'est-à-dire au programme exécuté.">Au plat fini</div>
+          </div>
+          <div class="quiz-feedback"></div>
+          <div class="quiz-nav"><button class="btn btn-primary quiz-next-btn" style="display:none;">Suivant<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="quiz-step" data-index="1" style="display:none;">
+          <div class="quiz-q">Quelle est la différence essentielle entre un site web et une application ?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-correct="false" data-explain="Les deux peuvent très bien fonctionner sur mobile.">Un site web fonctionne sur mobile, une application non</div>
+            <div class="quiz-opt" data-correct="true">Un site web se consulte, une application permet d'interagir (compte, données, actions)</div>
+            <div class="quiz-opt" data-correct="false" data-explain="Les deux utilisent du code.">Une application n'utilise pas de code</div>
+          </div>
+          <div class="quiz-feedback"></div>
+          <div class="quiz-nav"><button class="btn btn-primary quiz-next-btn" style="display:none;">Terminer<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="quiz-result" style="display:none;">
+          <div class="score">0/2</div>
+          <p class="score-msg" style="color:var(--text-dim);"></p>
+        </div>
+      </div>
+
+      <div class="related-box">
+        <div class="related-title">Concepts liés</div>
+        <div class="related-links">
+          <a class="related-link" href="08-site-web-concepts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> Git, GitHub, Netlify, serveurs</a>
+          <a class="related-link" href="10-app-concepts.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> Anatomie d'une application</a>
+        </div>
+      </div>
+
+      <div style="margin-top:40px;"><button class="btn btn-primary" id="mark-done-btn">Marquer ce chapitre comme terminé</button></div>
+
+      <div class="chapter-pager">
+        <a class="pager-link prev" href="01-introduction.html">
+          <div class="pager-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Précédent</div>
+          <div class="pager-title">La barrière qui tombe</div>
+        </a>
+        <a class="pager-link next" href="03-ecosysteme-claude.html">
+          <div class="pager-eyebrow">Suivant <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="pager-title">L'écosystème Claude</div>
+        </a>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="../script.js"></script>
+</body>
+</html>

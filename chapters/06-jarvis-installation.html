@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>06 · Installer votre Jarvis — Maîtriser Claude Code</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  .filetree { background: var(--ink); border: 1px solid var(--ink-border); border-radius: var(--r-md); padding: 20px 24px; font-family: var(--font-mono); font-size: 13.5px; color: #D5D3E8; line-height: 2; margin: 28px 0; }
+  .filetree .folder { color: var(--signal-soft); font-weight: 700; }
+  .filetree .file { color: #9B82FF; }
+  .filetree .comment { color: var(--text-faint); }
+  .step-list { list-style: none; padding: 0; margin: 28px 0; counter-reset: step; }
+  .step-list li { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--border); }
+  .step-list li:last-child { border-bottom: none; }
+  .step-list .stepnum { counter-increment: step; flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--signal-dim); color: var(--signal-soft); display: flex; align-items: center; justify-content: center; font-weight: 800; font-family: var(--font-mono); font-size: 13px; }
+  .step-list .stepnum::before { content: counter(step); }
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-fill" id="topbar-fill"></div></div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-mount"></aside>
+
+  <main class="main">
+    <div class="mobile-topbar">
+      <button class="mobile-burger" id="mobile-burger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <span class="brand-name" style="font-size:13px;">Ch. 06</span>
+      <span style="width:22px;"></span>
+    </div>
+
+    <div class="content">
+      <div class="breadcrumb-top">
+        <a href="../index.html">Accueil</a><span>/</span><span>Assistant personnel</span><span>/</span><span>Chapitre 06</span>
+      </div>
+
+      <div class="eyebrow">Chapitre 06 · Cas pratique 1</div>
+      <h1>Installer votre Jarvis</h1>
+      <p class="lede">Le cas pratique qui va probablement vous bluffer le plus rapidement : transformer Claude Code en un véritable assistant personnel qui vous connaît vraiment — exactement comme Tony Stark avec Jarvis dans Iron Man.</p>
+
+      <div class="chapter-meta">
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 12 min de lecture · 60-90 min de pratique</span>
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Pratique requise : ordinateur + abonnement Claude Pro</span>
+      </div>
+
+      <h2>Pourquoi un assistant personnel change tout</h2>
+      <p>Si vous avez déjà utilisé ChatGPT, Gemini ou n'importe quel grand modèle de langage, vous avez probablement déjà pensé : « si seulement l'IA savait exactement qui je suis, ce que je fais, sur quoi je travaille et quels objectifs je veux atteindre, elle m'aiderait bien mieux ». Chaque fois que cette pensée surgit, c'est le signe que vous n'utilisez pas encore l'IA à son plein potentiel.</p>
+
+      <p>La mémoire native de Claude (chat) existe, mais elle reste limitée et peu contrôlable. Ce qu'on va construire ici est à des années-lumière de ça : un assistant qui sait précisément qui vous êtes, ce que vous faites, vos objectifs, vos décisions récentes, et votre style de communication — pour planifier votre journée, préparer vos rendez-vous, rédiger dans votre tonalité, et faire des recherches sur vos propres projets, sans que vous ayez besoin de tout réexpliquer à chaque fois.</p>
+
+      <div class="callout callout-retenir fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Les 3 changements attendus dès la première semaine
+        </div>
+        <p>Vous gagnez du temps. Vous n'avez plus besoin de vous répéter — le contexte est mémorisé d'une session à l'autre. Et vos projets accélèrent, parce que vous n'avez plus besoin de jongler entre plusieurs IA différentes : vous parlez simplement à votre assistant.</p>
+      </div>
+
+      <h2>Pourquoi Claude Code, et pas Claude (chat) ?</h2>
+      <p>On pourrait se demander : pourquoi ne pas simplement connecter Claude classique à mon Gmail, Notion, et mon agenda ? Quatre raisons expliquent ce choix.</p>
+
+      <div class="grid-2 fade-in">
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></div>
+          <h4>1 · Aucune limite de capacité</h4>
+          <p>Claude classique se contente souvent de vous donner « la recette » à suivre vous-même. Claude Code, lui, exécute réellement les actions à votre place — il ne vous donne pas la marche à suivre, il la fait.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg></div>
+          <h4>2 · Une mémoire qui grandit avec vous</h4>
+          <p>Structurée dans des fichiers dédiés (CLAUDE.md, context.md, history.md) plutôt qu'enfouie dans une mémoire native opaque. Lisible, modifiable, versionnable.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h4>3 · Contrôle et transparence totale</h4>
+          <p>Vous voyez la fenêtre de contexte en temps réel, vous suivez votre consommation, et vous validez chaque action critique.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 14l4-4 4 4 5-6"/></svg></div>
+          <h4>4 · Il évolue avec tous vos projets</h4>
+          <p>Une fois ce socle posé, c'est ce même assistant qui créera vos sites, vos applications, vos automatisations et votre équipe d'agents (chapitres 8 à 15).</p>
+        </div>
+      </div>
+
+      <h2>L'architecture de la mémoire</h2>
+      <p>Le starter kit que vous allez installer repose sur trois fichiers au format <strong>Markdown</strong> (.md) — un simple format de texte, pas du code. C'est l'« âme » de votre assistant.</p>
+
+      <div class="filetree fade-in">
+<span class="folder">📁 jarvis/</span>
+├── <span class="file">CLAUDE.md</span>        <span class="comment"># les règles : comment l'assistant doit se comporter</span>
+├── <span class="file">context.md</span>       <span class="comment"># qui vous êtes, vos objectifs, votre métier</span>
+├── <span class="file">history.md</span>       <span class="comment"># journal vivant, mis à jour à chaque session</span>
+└── <span class="folder">📁 commands/</span>     <span class="comment"># vos raccourcis personnalisés (/morning, /commit…)</span>
+      </div>
+
+      <table class="compare-table fade-in">
+        <tr><th>Fichier</th><th>Rôle</th></tr>
+        <tr><td><span class="mono">CLAUDE.md</span></td><td>Le document que Claude Code lit en priorité à chaque session. C'est l'identité de votre assistant : qui il est, comment il doit vous aider, ses règles de fonctionnement.</td></tr>
+        <tr><td><span class="mono">context.md</span></td><td>Qui vous êtes : votre métier, vos objectifs court et long terme, vos projets actifs, vos outils.</td></tr>
+        <tr><td><span class="mono">history.md</span></td><td>Le journal évolutif de toutes les sessions passées — mis à jour automatiquement par Claude Code lui-même.</td></tr>
+      </table>
+
+      <div class="callout callout-analogie fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          L'analogie
+        </div>
+        <p>Ce dossier, c'est l'âme de votre Jarvis. Tant que vous travaillez avec ce dossier ouvert — peu importe l'endroit (Desktop, terminal, VS Code) — le contexte est là. Si vous ne l'ouvrez pas, vous utilisez Claude Code « à vide », sans aucune mémoire de qui vous êtes.</p>
+      </div>
+
+      <h2>Installer son Jarvis, étape par étape</h2>
+      <ol class="step-list fade-in">
+        <li><span class="stepnum"></span>
+          <div>
+            <strong>Récupérez un dossier de démarrage (starter kit)</strong>
+            <p style="margin:6px 0 0; color:var(--text-dim); font-size:14.5px;">Un dossier pré-configuré avec les 3 fichiers (vides ou en gabarit) et un module d'installation interactif. Vous pouvez aussi en créer un vous-même en demandant simplement à Claude Code : « Crée-moi un dossier avec un CLAUDE.md, un context.md et un history.md pour devenir mon assistant personnel ».</p>
+          </div>
+        </li>
+        <li><span class="stepnum"></span>
+          <div>
+            <strong>Ouvrez ce dossier dans Claude Code (app Desktop pour débuter)</strong>
+            <p style="margin:6px 0 0; color:var(--text-dim); font-size:14.5px;">Vérifiez que vous êtes bien connecté à ce dossier précis, et non à un autre dossier de votre ordinateur.</p>
+          </div>
+        </li>
+        <li><span class="stepnum"></span>
+          <div>
+            <strong>Lancez l'installation interactive</strong>
+            <p style="margin:6px 0 0; color:var(--text-dim); font-size:14.5px;">Tapez simplement : <code>/install</code> (ou demandez directement « aide-moi à installer mon Jarvis »). Claude Code va vous poser une série de questions pour comprendre qui vous êtes.</p>
+          </div>
+        </li>
+        <li><span class="stepnum"></span>
+          <div>
+            <strong>Répondez aux ~8 questions avec sincérité</strong>
+            <p style="margin:6px 0 0; color:var(--text-dim); font-size:14.5px;">Qui êtes-vous, quel est votre métier, vos objectifs court et long terme, vos projets actifs, vos outils. Plus vos réponses sont précises, plus l'assistant sera pertinent ensuite. Comptez 10 à 15 minutes pour bien faire.</p>
+          </div>
+        </li>
+        <li><span class="stepnum"></span>
+          <div>
+            <strong>Validez le récapitulatif</strong>
+            <p style="margin:6px 0 0; color:var(--text-dim); font-size:14.5px;">Claude Code vous présente un résumé de qui vous êtes, vos objectifs et votre contexte. Confirmez, ou corrigez si quelque chose ne va pas.</p>
+          </div>
+        </li>
+        <li><span class="stepnum"></span>
+          <div>
+            <strong>Laissez-le écrire les fichiers</strong>
+            <p style="margin:6px 0 0; color:var(--text-dim); font-size:14.5px;">En mode « toujours demander » (chapitre 5), il vous demandera l'autorisation avant chaque modification de fichier — validez à chaque fois.</p>
+          </div>
+        </li>
+      </ol>
+
+      <h2>La commande à connaître par cœur : <span class="mono">/prime</span></h2>
+      <p>Pour démarrer une nouvelle session, vous devez prendre le réflexe de taper <code>/prime</code>. C'est cette commande qui va aller lire l'ensemble des fichiers de votre dossier de contexte et les charger en mémoire de travail. Sans elle, Claude Code répond « à vide », sans connaître votre historique ni vos objectifs.</p>
+
+      <div class="svg-figure fade-in">
+        <svg viewBox="0 0 700 180" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="60" width="160" height="60" rx="10" fill="var(--bg-card)" stroke="var(--border)"/>
+          <text x="100" y="95" text-anchor="middle" fill="var(--text)" font-size="13" font-family="monospace" font-weight="700">/prime</text>
+          <path d="M185 90 L 240 90" stroke="var(--signal)" stroke-width="2.5" marker-end="url(#arr5)"/>
+          <defs><marker id="arr5" markerWidth="9" markerHeight="9" refX="4.5" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="var(--signal)"/></marker></defs>
+          <rect x="250" y="40" width="200" height="100" rx="10" fill="var(--signal-dim)" stroke="var(--signal)"/>
+          <text x="350" y="65" text-anchor="middle" fill="var(--signal-soft)" font-size="11" font-family="monospace">Lecture de</text>
+          <text x="350" y="85" text-anchor="middle" fill="var(--text)" font-size="11">CLAUDE.md + context.md</text>
+          <text x="350" y="103" text-anchor="middle" fill="var(--text)" font-size="11">+ history.md</text>
+          <path d="M455 90 L 510 90" stroke="var(--signal)" stroke-width="2.5" marker-end="url(#arr5)"/>
+          <rect x="520" y="55" width="160" height="70" rx="10" fill="var(--moss-dim)" stroke="var(--moss)"/>
+          <text x="600" y="95" text-anchor="middle" fill="var(--moss)" font-size="12" font-weight="700">Assistant prêt,</text>
+          <text x="600" y="111" text-anchor="middle" fill="var(--moss)" font-size="12" font-weight="700">contexte chargé</text>
+        </svg>
+      </div>
+
+      <div class="callout callout-piege fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Erreur classique
+        </div>
+        <p>Oublier <code>/prime</code> en début de session et se demander pourquoi l'assistant « ne se souvient plus de rien ». Ce n'est pas un bug : c'est simplement que le contexte n'a pas été chargé. Prenez ce réflexe systématiquement.</p>
+      </div>
+
+      <p>Bonne nouvelle : Claude Code détecte aussi de lui-même les changements importants dans votre vie ou votre travail, et propose de mettre à jour les fichiers de contexte concernés. Mais si quelque chose d'important change et que vous voulez être certain que ce soit pris en compte, dites-le-lui explicitement — il s'en chargera.</p>
+
+      <h3>FAQ</h3>
+      <div class="accordion fade-in">
+        <div class="accordion-item">
+          <div class="accordion-head">Que se passe-t-il si je donne des réponses vagues lors de l'installation ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="accordion-body"><div class="accordion-body-inner"><p>L'assistant fonctionnera, mais de façon plus générique. La qualité des réponses futures dépend directement de la qualité du contexte initial — n'hésitez pas à écrire des réponses longues et détaillées plutôt que des phrases minimales.</p></div></div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-head">Dois-je refaire l'installation à chaque nouvelle session ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="accordion-body"><div class="accordion-body-inner"><p>Non, une seule fois suffit pour créer les fichiers. Ensuite, il suffit de taper <code>/prime</code> à chaque nouvelle session pour recharger le contexte déjà existant. Le dossier doit simplement rester à jour — Claude Code vous aidera à le faire évoluer naturellement.</p></div></div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-head">Puis-je avoir plusieurs Jarvis pour différents contextes (perso / pro) ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="accordion-body"><div class="accordion-body-inner"><p>Oui, en créant simplement des dossiers de contexte séparés. C'est même recommandé si vos univers professionnel et personnel sont très distincts — vous ouvrez le dossier correspondant selon le moment.</p></div></div>
+        </div>
+      </div>
+
+      <div class="exercise-box fade-in">
+        <div class="exercise-label">À faire maintenant</div>
+        <p>Installez votre dossier de contexte et répondez aux questions d'installation avec sincérité — réutilisez la réponse que vous avez préparée au chapitre 1 (pourquoi vous suivez cette formation). Comptez 60 à 90 minutes pour une installation soignée.</p>
+        <button class="solution-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg><span class="solution-toggle-text">Voir un exemple de prompt de démarrage</span></button>
+        <div class="solution-body">
+          <div class="solution-body-inner">
+            <p class="mono" style="display:block; background:var(--ink); padding:14px 16px; border-radius:8px; color:#D5D3E8;">« Salut, je viens d'installer ce nouveau workspace. J'aimerais que tu m'aides à faire l'installation de mon assistant personnel de A à Z, en me posant les questions nécessaires pour bien me connaître. »</p>
+          </div>
+        </div>
+      </div>
+
+      <h3>Quiz du chapitre</h3>
+      <div class="quiz-multi" data-chapter-id="06">
+        <div class="quiz-progress"></div>
+        <div class="quiz-step" data-index="0">
+          <div class="quiz-q">Quel fichier contient les règles de comportement de votre assistant ?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-correct="true">CLAUDE.md</div>
+            <div class="quiz-opt" data-correct="false" data-explain="context.md contient qui vous êtes, pas les règles de comportement.">context.md</div>
+            <div class="quiz-opt" data-correct="false" data-explain="history.md est le journal des sessions passées.">history.md</div>
+          </div>
+          <div class="quiz-feedback"></div>
+          <div class="quiz-nav"><button class="btn btn-primary quiz-next-btn" style="display:none;">Suivant<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="quiz-step" data-index="1" style="display:none;">
+          <div class="quiz-q">Quelle commande faut-il taper pour charger le contexte au début d'une session ?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-correct="false" data-explain="Cette commande n'existe pas dans ce contexte.">/start</div>
+            <div class="quiz-opt" data-correct="true">/prime</div>
+            <div class="quiz-opt" data-correct="false" data-explain="Cette commande sert à sauvegarder, pas à charger le contexte (vue au chapitre 8).">/commit</div>
+          </div>
+          <div class="quiz-feedback"></div>
+          <div class="quiz-nav"><button class="btn btn-primary quiz-next-btn" style="display:none;">Terminer<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="quiz-result" style="display:none;">
+          <div class="score">0/2</div>
+          <p class="score-msg" style="color:var(--text-dim);"></p>
+        </div>
+      </div>
+
+      <div class="related-box">
+        <div class="related-title">Concepts liés</div>
+        <div class="related-links">
+          <a class="related-link" href="07-jarvis-connecteurs.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> Connecteurs, skills & routines</a>
+          <a class="related-link" href="05-securite-rgpd.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> Sécurité & permissions</a>
+        </div>
+      </div>
+
+      <div style="margin-top:40px;"><button class="btn btn-primary" id="mark-done-btn">Marquer ce chapitre comme terminé</button></div>
+
+      <div class="chapter-pager">
+        <a class="pager-link prev" href="05-securite-rgpd.html">
+          <div class="pager-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Précédent</div>
+          <div class="pager-title">Sécurité, RGPD & confiance</div>
+        </a>
+        <a class="pager-link next" href="07-jarvis-connecteurs.html">
+          <div class="pager-eyebrow">Suivant <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="pager-title">Connecteurs, skills & routines</div>
+        </a>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="../script.js"></script>
+</body>
+</html>

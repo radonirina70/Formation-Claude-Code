@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 · Application : concepts & MVP — Maîtriser Claude Code</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  .cost-chart { display: flex; align-items: flex-end; gap: 28px; height: 220px; margin: 32px 0 12px; padding: 0 10px; }
+  .cost-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+  .cost-bar { width: 100%; max-width: 90px; border-radius: 8px 8px 0 0; position: relative; transition: height 1s cubic-bezier(.2,.8,.2,1); }
+  .cost-bar .val { position: absolute; top: -26px; left: 0; right: 0; text-align: center; font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; }
+  .cost-label { margin-top: 10px; font-size: 12px; color: var(--text-faint); text-align: center; }
+  .skateboard-stages { display: flex; gap: 16px; margin: 28px 0; overflow-x: auto; padding-bottom: 8px; }
+  .sk-stage { flex: 1; min-width: 130px; text-align: center; padding: 18px 12px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--r-md); }
+  .sk-stage .emoji { font-size: 30px; margin-bottom: 8px; }
+  .sk-stage .label { font-size: 12.5px; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-fill" id="topbar-fill"></div></div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-mount"></aside>
+
+  <main class="main">
+    <div class="mobile-topbar">
+      <button class="mobile-burger" id="mobile-burger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <span class="brand-name" style="font-size:13px;">Ch. 10</span>
+      <span style="width:22px;"></span>
+    </div>
+
+    <div class="content">
+      <div class="breadcrumb-top">
+        <a href="../index.html">Accueil</a><span>/</span><span>Application</span><span>/</span><span>Chapitre 10</span>
+      </div>
+
+      <div class="eyebrow">Chapitre 10 · Cas pratique 3</div>
+      <h1>Application : concepts & MVP</h1>
+      <p class="lede">Créer une vraie application — avec des utilisateurs, des données, une logique métier — c'était il y a deux ans encore l'un des projets les plus inaccessibles du monde numérique. Voyons pourquoi ce n'est plus le cas, et comment aborder ce projet intelligemment.</p>
+
+      <div class="chapter-meta">
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 13 min de lecture</span>
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Prérequis : chapitres 06 à 09</span>
+      </div>
+
+      <h2>Application web vs application mobile</h2>
+      <p>Quand on parle d'« application » dans la rue, la plupart des gens pensent immédiatement à une application mobile, téléchargeable sur l'App Store ou le Play Store. Mais il existe une distinction importante avec l'<strong>application web</strong>, accessible directement depuis un navigateur (Safari, Chrome…).</p>
+
+      <table class="compare-table fade-in">
+        <tr><th></th><th>Application web</th><th>Application mobile</th></tr>
+        <tr><td>Accès</td><td>Via un navigateur, n'importe quel appareil</td><td>Téléchargement depuis l'App Store / Play Store</td></tr>
+        <tr><td>Développement</td><td>Plus rapide, plus simple, plus accessible</td><td>Langage spécifique, validation par les stores</td></tr>
+        <tr><td>Coût & délai</td><td>Plus faibles</td><td>Plus élevés, plus longs</td></tr>
+        <tr><td>Recommandation</td><td><span class="tag tag-moss">Commencer ici pour valider une idée</span></td><td>Transition possible une fois l'idée validée</td></tr>
+      </table>
+
+      <div class="callout callout-retenir fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          À retenir
+        </div>
+        <p>Ne faites pas l'erreur de vouloir développer directement en mode mobile dès le départ. C'est souvent plus cher, plus long, et demande plus d'autorisations administratives. Une application web peut très bien fonctionner sur téléphone (on peut même l'ajouter à son écran d'accueil) — validez votre concept avec elle avant d'envisager une transition mobile.</p>
+      </div>
+
+      <h2>Site web vs application : la distinction qui compte</h2>
+      <p>On revient ici sur la nuance évoquée au chapitre 2, en l'approfondissant : un site web est <strong>statique</strong>, on le consulte. Une application est <strong>dynamique</strong>, on interagit avec elle — création de compte, actions, stockage de données qui réagissent à ce que fait l'utilisateur.</p>
+
+      <h2>Pourquoi c'était (et n'est plus) si difficile</h2>
+      <p>Pour donner une idée concrète de l'ampleur du changement : il y a quelques années, créer une application complète demandait plusieurs mois de développement, et un budget conséquent.</p>
+
+      <div class="svg-figure fade-in">
+        <div class="cost-chart">
+          <div class="cost-bar-wrap">
+            <div class="cost-bar" style="height:32%; background: var(--moss-dim); border:1.5px solid var(--moss);"><div class="val" style="color:var(--moss);">~32k</div></div>
+            <div class="cost-label">Conception<br>& design</div>
+          </div>
+          <div class="cost-bar-wrap">
+            <div class="cost-bar" style="height:62%; background: var(--gold-dim); border:1.5px solid var(--gold);"><div class="val" style="color:var(--gold);">~300k</div></div>
+            <div class="cost-label">MVP<br>(version minimale)</div>
+          </div>
+          <div class="cost-bar-wrap">
+            <div class="cost-bar" style="height:100%; background: var(--ember-dim); border:1.5px solid var(--ember);"><div class="val" style="color:var(--ember);">~700k</div></div>
+            <div class="cost-label">Application<br>complète (V1)</div>
+          </div>
+        </div>
+        <div class="svg-caption">Devis réels reçus par une start-up il y a quelques années (en francs suisses) — pour un produit qui se développe aujourd'hui en quelques jours avec Claude Code, pour quelques centaines d'euros</div>
+      </div>
+
+      <div class="callout callout-cas fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+          Cas vécu : Uber et Apple utilisent déjà Claude Code en interne
+        </div>
+        <p>Un article a révélé qu'Uber a épuisé son budget IA annuel en seulement 4-5 mois en 2026, tant ses équipes de développement utilisent Claude Code intensément en interne. Apple, connue pour son obsession du secret, a involontairement révélé via une mise à jour de documentation qu'elle utilise aussi Claude dans son propre processus de développement logiciel. Ce n'est plus un outil expérimental : c'est un outil de production chez les plus grandes entreprises du monde.</p>
+      </div>
+
+      <div class="callout callout-cas fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+          Cas vécu : une application médicale créée sans aucune expérience technique
+        </div>
+        <p>Une étudiante en dernière année de médecine, sans aucune expérience préalable de Claude Code, a développé seule une application complète de prédiction de survie en oncologie pour sa thèse — authentification utilisateur, formulaires cliniques complexes, calculs basés sur des bases de données médicales, historique de session. Résultat noté par ses professeurs comme l'un des projets les plus abouties qu'ils aient vus. C'est cet exemple précis qui illustre le mieux l'accessibilité réelle de l'outil pour un public non technique.</p>
+      </div>
+
+      <h2>L'anatomie d'une application : 3 composants</h2>
+      <p>Contrairement à un site web (qui n'est essentiellement que du front-end), une application repose sur trois grands composants qui travaillent ensemble.</p>
+
+      <div class="svg-figure fade-in">
+        <svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="20" width="660" height="70" rx="12" fill="var(--signal-dim)" stroke="var(--signal)"/>
+          <text x="50" y="48" fill="var(--signal-soft)" font-size="13" font-weight="800">FRONT-END</text>
+          <text x="50" y="68" fill="var(--text-dim)" font-size="11.5">L'interface : boutons, formulaires, écrans (UI = le visuel, UX = l'expérience)</text>
+
+          <rect x="20" y="100" width="660" height="70" rx="12" fill="var(--gold-dim)" stroke="var(--gold)"/>
+          <text x="50" y="128" fill="var(--gold)" font-size="13" font-weight="800">BASE DE DONNÉES</text>
+          <text x="50" y="148" fill="var(--text-dim)" font-size="11.5">La mémoire : comptes utilisateurs, informations saisies, historique</text>
+
+          <rect x="20" y="180" width="660" height="70" rx="12" fill="var(--moss-dim)" stroke="var(--moss)"/>
+          <text x="50" y="208" fill="var(--moss)" font-size="13" font-weight="800">BACK-END (la logique)</text>
+          <text x="50" y="228" fill="var(--text-dim)" font-size="11.5">Le cerveau : ce qui fait réagir l'application intelligemment aux actions</text>
+        </svg>
+        <div class="svg-caption">Les 3 couches d'une application — chacune ayant un rôle distinct et complémentaire</div>
+      </div>
+
+      <div class="grid-3 fade-in">
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+          <h4>Front-end</h4>
+          <p>L'UI (le design, les couleurs, la typographie) et l'UX (l'expérience : où cliquer, comment rendre ça agréable). C'est la partie visible et interactive.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+          <h4>Base de données</h4>
+          <p>Stocke les comptes, les données saisies, les actions. C'est ce qui permet de retrouver ses informations en se reconnectant depuis n'importe quel appareil.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.5H4.5A2.5 2.5 0 0 1 2 17.5v-10A2.5 2.5 0 0 1 4.5 5h2.54A2.5 2.5 0 0 1 9.5 2z"/></svg></div>
+          <h4>Back-end (logique)</h4>
+          <p>Le cerveau de l'application : ce qui calcule, déclenche, et fait réagir intelligemment l'application aux actions de l'utilisateur.</p>
+        </div>
+      </div>
+
+      <h2>Le concept de MVP — la métaphore du skateboard</h2>
+      <p><strong>MVP</strong> signifie « Minimum Viable Product » : la version la plus simple possible de votre application, avec uniquement les fonctionnalités essentielles. L'objectif : valider une idée rapidement, sans perdre des semaines à construire quelque chose dont personne n'aura besoin.</p>
+
+      <div class="callout callout-analogie fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          L'analogie de la voiture
+        </div>
+        <p>Si votre problème est « comment me déplacer du point A au point B le plus rapidement possible », le MVP d'une voiture, c'est un skateboard. Quatre roues, une planche : ça résout déjà le problème de base. On ajoute ensuite, étape par étape, un moteur, des portières, un volant — jamais tout d'un coup.</p>
+        <div class="skateboard-stages">
+          <div class="sk-stage"><div class="emoji">🛹</div><div class="label">Skateboard</div></div>
+          <div class="sk-stage"><div class="emoji">🛴</div><div class="label">Trottinette</div></div>
+          <div class="sk-stage"><div class="emoji">🚲</div><div class="label">Vélo</div></div>
+          <div class="sk-stage"><div class="emoji">🏍️</div><div class="label">Moto</div></div>
+          <div class="sk-stage"><div class="emoji">🚗</div><div class="label">Voiture complète</div></div>
+        </div>
+      </div>
+
+      <div class="callout callout-piege fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Le piège le plus fréquent
+        </div>
+        <p>Vouloir « tout faire d'un coup » dès la première version, parce que techniquement, on en a maintenant la capacité. C'est l'erreur classique : trop de fonctionnalités, trop risqué, trop long, et souvent un résultat qui ne ressemble à rien de cohérent à la fin. Commencez toujours par l'essentiel qui fonctionne, validez, puis ajoutez.</p>
+      </div>
+
+      <h2>Préparer son MVP : le document de base</h2>
+      <p>Avant de coder quoi que ce soit, un document simple suffit pour cadrer un MVP :</p>
+      <div class="kicker-list fade-in">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> La problématique exacte que l'application résout</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Les avantages par rapport à l'existant ou à la concurrence</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Les fonctionnalités principales (et uniquement celles-ci pour la V1)</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg> Une inspiration de design si possible</li>
+      </div>
+
+      <h3>FAQ</h3>
+      <div class="accordion fade-in">
+        <div class="accordion-item">
+          <div class="accordion-head">Faut-il toujours commencer par une application web plutôt que mobile ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="accordion-body"><div class="accordion-body-inner"><p>Dans la quasi-totalité des cas, oui — sauf si votre concept dépend intrinsèquement de fonctionnalités natives au téléphone (caméra avancée, notifications poussées critiques…). Valider l'idée en web avant de migrer vers le mobile minimise le risque et le coût.</p></div></div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-head">Mon MVP doit-il inclure des paiements en ligne dès la V1 ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="accordion-body"><div class="accordion-body-inner"><p>Généralement non, sauf si c'est le cœur même de votre modèle. Repoussez la monétisation à une version ultérieure, une fois que l'usage de base est validé — c'est exactement ce qui sera fait dans le cas pratique du chapitre 11.</p></div></div>
+        </div>
+      </div>
+
+      <div class="exercise-box fade-in">
+        <div class="exercise-label">Mini-défi</div>
+        <p>Pensez à une idée d'application qui pourrait vous être utile (perso ou pro). Identifiez son MVP « skateboard » : quelle est la fonctionnalité minimale absolue qui résout déjà le problème, sans rien d'autre autour ?</p>
+      </div>
+
+      <h3>Quiz du chapitre</h3>
+      <div class="quiz-multi" data-chapter-id="10">
+        <div class="quiz-progress"></div>
+        <div class="quiz-step" data-index="0">
+          <div class="quiz-q">Quel composant joue le rôle du « cerveau » d'une application ?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-correct="false" data-explain="Le front-end est la partie visible, pas la logique.">Le front-end</div>
+            <div class="quiz-opt" data-correct="false" data-explain="La base de données stocke, elle ne raisonne pas.">La base de données</div>
+            <div class="quiz-opt" data-correct="true">Le back-end (la logique)</div>
+          </div>
+          <div class="quiz-feedback"></div>
+          <div class="quiz-nav"><button class="btn btn-primary quiz-next-btn" style="display:none;">Suivant<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="quiz-step" data-index="1" style="display:none;">
+          <div class="quiz-q">Dans l'analogie de la voiture, que représente le « skateboard » ?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-correct="true">Le MVP : la version minimale qui résout déjà le problème de base</div>
+            <div class="quiz-opt" data-correct="false" data-explain="C'est l'inverse : le skateboard est la version la plus simple, pas la plus complète.">La version finale et complète du produit</div>
+            <div class="quiz-opt" data-correct="false" data-explain="Ce n'est pas le sujet de cette analogie.">Le budget marketing du projet</div>
+          </div>
+          <div class="quiz-feedback"></div>
+          <div class="quiz-nav"><button class="btn btn-primary quiz-next-btn" style="display:none;">Terminer<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="quiz-result" style="display:none;">
+          <div class="score">0/2</div>
+          <p class="score-msg" style="color:var(--text-dim);"></p>
+        </div>
+      </div>
+
+      <div class="related-box">
+        <div class="related-title">Concepts liés</div>
+        <div class="related-links">
+          <a class="related-link" href="11-app-pratique.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> Développer son MVP de A à Z</a>
+          <a class="related-link" href="02-fondations.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> Vocabulaire de base</a>
+        </div>
+      </div>
+
+      <div style="margin-top:40px;"><button class="btn btn-primary" id="mark-done-btn">Marquer ce chapitre comme terminé</button></div>
+
+      <div class="chapter-pager">
+        <a class="pager-link prev" href="09-site-web-pratique.html">
+          <div class="pager-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Précédent</div>
+          <div class="pager-title">Créer et déployer son site</div>
+        </a>
+        <a class="pager-link next" href="11-app-pratique.html">
+          <div class="pager-eyebrow">Suivant <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="pager-title">Développer son MVP de A à Z</div>
+        </a>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="../script.js"></script>
+</body>
+</html>

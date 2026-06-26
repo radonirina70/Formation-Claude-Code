@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>13 · Automatisations avancées (n8n) — Maîtriser Claude Code</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="topbar"><div class="topbar-fill" id="topbar-fill"></div></div>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar-mount"></aside>
+
+  <main class="main">
+    <div class="mobile-topbar">
+      <button class="mobile-burger" id="mobile-burger">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <span class="brand-name" style="font-size:13px;">Ch. 13</span>
+      <span style="width:22px;"></span>
+    </div>
+
+    <div class="content">
+      <div class="breadcrumb-top">
+        <a href="../index.html">Accueil</a><span>/</span><span>Automatisation</span><span>/</span><span>Chapitre 13</span>
+      </div>
+
+      <div class="eyebrow">Chapitre 13 · Cas pratique 4 (suite)</div>
+      <h1>Automatisations avancées avec n8n</h1>
+      <p class="lede">Quand une automatisation devient un vrai service à livrer à un client, ou un workflow trop complexe pour rester une « boîte noire », on passe au niveau 3 : Claude Code reste le cerveau, n8n devient les yeux.</p>
+
+      <div class="chapter-meta">
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 14 min de lecture</span>
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Prérequis : chapitre 12</span>
+      </div>
+
+      <h2>Pourquoi un outil de visualisation devient nécessaire</h2>
+      <p>Les routines (chapitre 12) sont parfaites pour des automatisations personnelles simples. Mais dès qu'une automatisation grossit — plusieurs plateformes connectées, plusieurs branches de décision — ou dès qu'elle doit être livrée à un client ou maintenue par quelqu'un d'autre, elle devient difficile à suivre uniquement depuis du texte dans Claude Code.</p>
+
+      <p><strong>n8n</strong> est aujourd'hui l'une des références du marché pour l'automatisation visuelle — open source, ce qui permet de l'héberger sur ses propres serveurs sans limite de coût liée au nombre d'automatisations.</p>
+
+      <h2>Claude Code seul, ou Claude Code + n8n ?</h2>
+      <table class="compare-table fade-in">
+        <tr><th>Situation</th><th>Solution recommandée</th></tr>
+        <tr><td>Automatisation personnelle, pas de maintenance externe</td><td>Claude Code seul (routines)</td></tr>
+        <tr><td>Stack simple, peu de plateformes en jeu</td><td>Claude Code seul</td></tr>
+        <tr><td>Livraison à un client ou une entreprise</td><td><span class="tag tag-signal">Claude Code + n8n</span></td></tr>
+        <tr><td>Workflow complexe avec de nombreuses étapes</td><td><span class="tag tag-signal">Claude Code + n8n</span></td></tr>
+        <tr><td>Le projet doit pouvoir évoluer facilement sans vous, par un profil non technique</td><td><span class="tag tag-signal">Claude Code + n8n</span></td></tr>
+      </table>
+
+      <div class="callout callout-retenir fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          À retenir
+        </div>
+        <p>Claude Code reste toujours le cerveau qui conçoit et code l'automatisation. n8n sert principalement à <em>visualiser</em>, suivre les connexions entre plateformes, et faciliter la maintenance — notamment pour quelqu'un qui ne lit pas de code.</p>
+      </div>
+
+      <h2>Installer n8n : la voie recommandée</h2>
+      <p>Plutôt que l'abonnement cloud officiel de n8n (souvent jugé limité en nombre d'automatisations simultanées), la pratique recommandée consiste à héberger n8n soi-même sur un serveur virtuel (VPS) à bas coût, via un hébergeur comme Hostinger — ce qui revient nettement moins cher à l'année et lève toute limite sur le nombre d'automatisations.</p>
+
+      <div class="grid-2 fade-in">
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/></svg></div>
+          <h4>1 · Créer le VPS</h4>
+          <p>Choisir une offre d'entrée de gamme (type KVM 2) chez un hébergeur, avec n8n proposé en modèle d'installation en un clic.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7h-9m9 5h-9m9 5h-9M5 7h.01M5 12h.01M5 17h.01"/></svg></div>
+          <h4>2 · Installer le plugin « n8n-as-code »</h4>
+          <p>Un plugin communautaire qui enseigne à Claude Code comment piloter n8n directement — créer des workflows complets sans jamais ouvrir manuellement l'interface visuelle pendant la conception.</p>
+        </div>
+      </div>
+
+      <p>Une fois le plugin installé (via le marketplace de plugins, en demandant simplement à Claude Code de l'ajouter depuis le dépôt correspondant), il faut connecter votre instance n8n à Claude Code : créer une clé d'API dans les réglages n8n, la coller dans votre fichier <code>.env</code>, et donner le lien de votre instance à Claude Code.</p>
+
+      <div class="callout callout-piege fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Vérifiez toujours la connexion
+        </div>
+        <p>Avant de lancer un vrai projet, demandez à Claude Code de créer un workflow de test très simple pour confirmer que la connexion en lecture <em>et</em> en écriture fonctionne. Cela évite de découvrir un problème de configuration au milieu d'un projet plus ambitieux.</p>
+      </div>
+
+      <h2>Cas pratique : qualification automatique de prospects</h2>
+      <p>Imaginons une agence de conseil qui reçoit trop de demandes entrantes par formulaire pour toutes les traiter manuellement, et qui veut filtrer automatiquement les prospects avant le premier appel commercial.</p>
+
+      <div class="callout callout-cas fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+          Le workflow construit par Claude Code sur n8n
+        </div>
+        <p>Le brief donné : créer un workflow complet de qualification des prospects entrants, avec des critères précis (budget, urgence du besoin, adéquation avec les services proposés, potentiel global). Claude Code construit alors un workflow d'une quinzaine de nœuds : réception du formulaire → analyse par IA selon les critères définis → ajout dans un CRM (Google Sheet ou autre) → branche « haut potentiel » (email de confirmation immédiat + notification à l'équipe commerciale sur Slack) → branche « bas potentiel » (réponse courtoise de non-adéquation) → branche « potentiel moyen » (email de qualification complémentaire automatique).</p>
+        <p>Le résultat se visualise comme un schéma clair de boîtes connectées entre elles — bien plus lisible qu'un enchaînement de texte, surtout pour identifier rapidement où une erreur pourrait survenir ou ce qu'il faut ajuster.</p>
+      </div>
+
+      <div class="svg-figure fade-in">
+        <svg viewBox="0 0 720 240" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="90" width="120" height="60" rx="10" fill="var(--bg-card)" stroke="var(--border)"/>
+          <text x="70" y="115" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">Formulaire</text>
+          <text x="70" y="132" text-anchor="middle" fill="var(--text-faint)" font-size="9.5">reçu</text>
+
+          <path d="M132 120 L 168 120" stroke="var(--mist)" stroke-width="2" marker-end="url(#a13)"/>
+          <defs><marker id="a13" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--mist)"/></marker></defs>
+
+          <rect x="176" y="90" width="130" height="60" rx="10" fill="var(--signal-dim)" stroke="var(--signal)"/>
+          <text x="241" y="115" text-anchor="middle" fill="var(--signal-soft)" font-size="11" font-weight="700">Analyse IA</text>
+          <text x="241" y="132" text-anchor="middle" fill="var(--text-dim)" font-size="9.5">(critères définis)</text>
+
+          <path d="M306 120 L 342 120" stroke="var(--mist)" stroke-width="2" marker-end="url(#a13)"/>
+
+          <rect x="350" y="90" width="120" height="60" rx="10" fill="var(--bg-card)" stroke="var(--border)"/>
+          <text x="410" y="115" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">CRM</text>
+          <text x="410" y="132" text-anchor="middle" fill="var(--text-faint)" font-size="9.5">enregistrement</text>
+
+          <path d="M470 105 L 510 50" stroke="var(--moss)" stroke-width="2" marker-end="url(#a13m)"/>
+          <path d="M470 120 L 510 120" stroke="var(--gold)" stroke-width="2" marker-end="url(#a13g)"/>
+          <path d="M470 135 L 510 190" stroke="var(--ember)" stroke-width="2" marker-end="url(#a13e)"/>
+          <defs>
+            <marker id="a13m" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--moss)"/></marker>
+            <marker id="a13g" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--gold)"/></marker>
+            <marker id="a13e" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--ember)"/></marker>
+          </defs>
+
+          <rect x="518" y="20" width="190" height="55" rx="10" fill="var(--moss-dim)" stroke="var(--moss)"/>
+          <text x="613" y="44" text-anchor="middle" fill="var(--moss)" font-size="11" font-weight="700">Haut potentiel</text>
+          <text x="613" y="60" text-anchor="middle" fill="var(--text-dim)" font-size="9.5">email + alerte Slack</text>
+
+          <rect x="518" y="92" width="190" height="55" rx="10" fill="var(--gold-dim)" stroke="var(--gold)"/>
+          <text x="613" y="116" text-anchor="middle" fill="var(--gold)" font-size="11" font-weight="700">Potentiel moyen</text>
+          <text x="613" y="132" text-anchor="middle" fill="var(--text-dim)" font-size="9.5">email de qualification</text>
+
+          <rect x="518" y="164" width="190" height="55" rx="10" fill="var(--ember-dim)" stroke="var(--ember)"/>
+          <text x="613" y="188" text-anchor="middle" fill="var(--ember)" font-size="11" font-weight="700">Bas potentiel</text>
+          <text x="613" y="204" text-anchor="middle" fill="var(--text-dim)" font-size="9.5">réponse courtoise</text>
+        </svg>
+        <div class="svg-caption">Schéma reconstitué du workflow de qualification de prospects — chaque boîte est un nœud n8n créé par Claude Code</div>
+      </div>
+
+      <div class="callout callout-succes fade-in">
+        <div class="callout-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Ne traitez pas n8n comme une boîte noire
+        </div>
+        <p>Même si Claude Code peut générer et maintenir vos workflows n8n à votre place, prendre le temps de comprendre les bases de l'interface (nœuds, connexions, types de déclencheurs) reste précieux : le jour où une automatisation casse, vous gagnez une vraie autonomie pour la déboguer vous-même ou en discuter clairement avec votre assistant.</p>
+      </div>
+
+      <h3>FAQ</h3>
+      <div class="accordion fade-in">
+        <div class="accordion-item">
+          <div class="accordion-head">Faut-il être développeur pour utiliser n8n ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="accordion-body"><div class="accordion-body-inner"><p>Non. C'est justement l'intérêt de l'outil : une interface visuelle de type « boîtes reliées entre elles », pensée pour être compréhensible sans lire de code. Combiné à Claude Code qui génère les workflows pour vous, le niveau technique requis reste très accessible.</p></div></div>
+        </div>
+        <div class="accordion-item">
+          <div class="accordion-head">Pourquoi héberger soi-même plutôt que payer l'abonnement officiel de n8n ?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+          <div class="accordion-body"><div class="accordion-body-inner"><p>Principalement pour le coût et l'absence de limite sur le nombre d'automatisations simultanées. Un VPS d'entrée de gamme revient nettement moins cher à l'année que l'abonnement cloud limité, pour une liberté beaucoup plus grande.</p></div></div>
+        </div>
+      </div>
+
+      <div class="exercise-box fade-in">
+        <div class="exercise-label">Mini-défi</div>
+        <p>Listez un processus de votre activité (ou d'une activité fictive) qui implique au moins 3 plateformes différentes (formulaire, CRM, messagerie d'équipe par exemple). Esquissez les branches de décision possibles, comme dans le schéma ci-dessus.</p>
+      </div>
+
+      <h3>Quiz du chapitre</h3>
+      <div class="quiz-multi" data-chapter-id="13">
+        <div class="quiz-progress"></div>
+        <div class="quiz-step" data-index="0">
+          <div class="quiz-q">Dans le duo Claude Code + n8n, quel est le rôle de n8n ?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-correct="false" data-explain="C'est Claude Code qui conçoit et code la logique de l'automatisation.">Il conçoit et code la logique de l'automatisation</div>
+            <div class="quiz-opt" data-correct="true">Il visualise le workflow et facilite sa maintenance, notamment pour un tiers non technique</div>
+            <div class="quiz-opt" data-correct="false" data-explain="n8n ne remplace pas Claude Code — les deux travaillent ensemble.">Il remplace complètement Claude Code pour ce type de projet</div>
+          </div>
+          <div class="quiz-feedback"></div>
+          <div class="quiz-nav"><button class="btn btn-primary quiz-next-btn" style="display:none;">Suivant<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="quiz-step" data-index="1" style="display:none;">
+          <div class="quiz-q">Pourquoi préfère-t-on souvent héberger n8n soi-même via un VPS plutôt que l'abonnement cloud officiel ?</div>
+          <div class="quiz-options">
+            <div class="quiz-opt" data-correct="true">Pour le coût et l'absence de limite sur le nombre d'automatisations</div>
+            <div class="quiz-opt" data-correct="false" data-explain="n8n reste accessible avec une interface visuelle dans les deux cas.">Parce que l'abonnement cloud ne propose pas d'interface visuelle</div>
+            <div class="quiz-opt" data-correct="false" data-explain="Ce n'est pas un argument de sécurité, mais de coût et de flexibilité.">Parce que le VPS est plus sécurisé par nature</div>
+          </div>
+          <div class="quiz-feedback"></div>
+          <div class="quiz-nav"><button class="btn btn-primary quiz-next-btn" style="display:none;">Terminer<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="quiz-result" style="display:none;">
+          <div class="score">0/2</div>
+          <p class="score-msg" style="color:var(--text-dim);"></p>
+        </div>
+      </div>
+
+      <div class="related-box">
+        <div class="related-title">Concepts liés</div>
+        <div class="related-links">
+          <a class="related-link" href="15-agents-paperclip.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> Paperclip (même logique d'hébergement)</a>
+          <a class="related-link" href="16-opportunites-business.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg> Livrer à des clients</a>
+        </div>
+      </div>
+
+      <div style="margin-top:40px;"><button class="btn btn-primary" id="mark-done-btn">Marquer ce chapitre comme terminé</button></div>
+
+      <div class="chapter-pager">
+        <a class="pager-link prev" href="12-automatisation-niveaux.html">
+          <div class="pager-eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg> Précédent</div>
+          <div class="pager-title">Automatiser : niveaux 1 et 2</div>
+        </a>
+        <a class="pager-link next" href="14-agents-sous-agents.html">
+          <div class="pager-eyebrow">Suivant <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="pager-title">Sous-agents : votre équipe virtuelle</div>
+        </a>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="../script.js"></script>
+</body>
+</html>
